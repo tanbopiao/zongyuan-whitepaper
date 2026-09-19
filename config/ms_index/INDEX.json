@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-09-19T18:03:19+08:00",
+  "generated_at": "2026-09-19T22:42:42+08:00",
   "did": "DID-BR-000002",
   "trace": "Ω₀⊂⊙∞⊂Ω",
   "gateway": "https://www.huodouai.com",
   "assets": {
     "truths": 96,
-    "locks": 57,
-    "meta_rules": 18,
+    "locks": 62,
+    "meta_rules": 20,
     "plans": 4,
     "images": 145,
-    "scripts": 6
+    "scripts": 8
   },
   "repos": {
     "models": [
