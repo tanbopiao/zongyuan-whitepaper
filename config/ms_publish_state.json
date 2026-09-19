@@ -2,8 +2,10 @@
   "repos": {
     "zongyuan-truth-corpus": 1789798013.470989,
     "zongyuan-character-keyframes": 1789798051.138801,
-    "zongyuan-whitepaper": 1789798092.9118974,
-    "zongyuan-agent-framework": 1789798095.9131842
+    "zongyuan-whitepaper": 1789799055.1832867,
+    "zongyuan-agent-framework": 1789799057.8544617,
+    "qwen-gguf-models": 1789799060.51568,
+    "zongyuan-hub": 1789799063.13885
   },
   "last_full": 0
 }

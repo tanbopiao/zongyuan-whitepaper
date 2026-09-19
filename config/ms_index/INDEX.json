@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-09-19T14:24:07+08:00",
+  "generated_at": "2026-09-19T14:30:49+08:00",
   "did": "DID-BR-000002",
   "trace": "Ω₀⊂⊙∞⊂Ω",
   "gateway": "https://www.huodouai.com",
   "assets": {
     "truths": 96,
-    "locks": 47,
-    "meta_rules": 12,
+    "locks": 48,
+    "meta_rules": 13,
     "plans": 3,
     "images": 145,
     "scripts": 6
