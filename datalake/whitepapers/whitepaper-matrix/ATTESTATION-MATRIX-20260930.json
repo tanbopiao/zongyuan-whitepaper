@@ -1,69 +1,19 @@
 {
-  "batch": "WHITEPAPER-MATRIX-20260930",
+  "batch": "WP-MATRIX-20260930",
   "count": 10,
-  "root_sha256": "452CF0F8F65B5B9061FC542CE8BB9FB1BA2A5501D12AABDF98050F1CFD56C70F",
-  "files": [
-    {
-      "file": "index.html",
-      "sha256": "63F052F176AF9AE0347F7E9CC0EE760E3FBB190C7BB8F2C751D05EBB6B2B7CAF",
-      "did": "DID-BR-000002",
-      "anchor": "Ω₀⊂⊙∞⊂Ω"
-    },
-    {
-      "file": "wp-002-truth-engine.html",
-      "sha256": "8861DD337065F0CBDDE7561F5484B3D6FAEE28CF74E0DEDCBF012BA6CBC81527",
-      "did": "DID-BR-000002",
-      "anchor": "Ω₀⊂⊙∞⊂Ω"
-    },
-    {
-      "file": "wp-003-autonomy-kernel.html",
-      "sha256": "6BBDEACB472788FB93085C5AC8D7C35C86A8B4A7253BD3EF5F105A1C329956AC",
-      "did": "DID-BR-000002",
-      "anchor": "Ω₀⊂⊙∞⊂Ω"
-    },
-    {
-      "file": "wp-004-steady-core.html",
-      "sha256": "97DFE9F94C76F9CA4A590420132C73A924D469A8254F74F9EA4309874A225406",
-      "did": "DID-BR-000002",
-      "anchor": "Ω₀⊂⊙∞⊂Ω"
-    },
-    {
-      "file": "wp-005-causal-singularity.html",
-      "sha256": "F3BF552CD495F86CC531FF2AD0B0FB65C85CEB08207F06A145C0323816D65A56",
-      "did": "DID-BR-000002",
-      "anchor": "Ω₀⊂⊙∞⊂Ω"
-    },
-    {
-      "file": "wp-006-data-lake.html",
-      "sha256": "E54859ED8A5D570E30487674044365054D5174FC65C6D2661DABB4227087A05B",
-      "did": "DID-BR-000002",
-      "anchor": "Ω₀⊂⊙∞⊂Ω"
-    },
-    {
-      "file": "wp-007-kunlun-world.html",
-      "sha256": "789928C1D79D9CBC924E770A5941CEA5414B790CD3FCCEF64AB3E05CF4994875",
-      "did": "DID-BR-000002",
-      "anchor": "Ω₀⊂⊙∞⊂Ω"
-    },
-    {
-      "file": "wp-008-cte-trinity.html",
-      "sha256": "59E4C574E4CCB0516FC74EE5DEF822474058CB090662D39E94FAB48AF38C477C",
-      "did": "DID-BR-000002",
-      "anchor": "Ω₀⊂⊙∞⊂Ω"
-    },
-    {
-      "file": "wp-009-governance.html",
-      "sha256": "C646CECF014AA82D1EBA2E85AAF77D577D360AB7B736C66D5961CE9274EB855E",
-      "did": "DID-BR-000002",
-      "anchor": "Ω₀⊂⊙∞⊂Ω"
-    },
-    {
-      "file": "wp-010-shield-pipeline.html",
-      "sha256": "D1955AF2223EAB526F423E03BBE80D8F658AA41C2F6CBDB6B035B584874123F1",
-      "did": "DID-BR-000002",
-      "anchor": "Ω₀⊂⊙∞⊂Ω"
-    }
-  ],
+  "root_sha256": "34275C07C355B97D39145C2B32F5D534C89C9B4E28D33AA5B62FAE7EA1542381",
   "did": "DID-BR-000002",
-  "anchor": "Ω₀⊂⊙∞⊂Ω"
+  "anchor": "Ω₀⊂⊙∞⊂Ω",
+  "files": [
+    "wp-002-truth-engine.html",
+    "wp-003-autonomy-kernel.html",
+    "wp-004-steady-core.html",
+    "wp-005-causal-singularity.html",
+    "wp-006-data-lake.html",
+    "wp-007-kunlun-world.html",
+    "wp-008-cte-trinity.html",
+    "wp-009-governance.html",
+    "wp-010-shield-pipeline.html",
+    "wp-011-unified-orchestrator.html"
+  ]
 }
