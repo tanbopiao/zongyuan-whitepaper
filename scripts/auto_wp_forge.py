@@ -222,7 +222,7 @@ def extract_meta_from_md(md_path: Path) -> dict:
     if not source:
         source = f"体系技能 {name}"
     return {
-        "module_id": md_path.parent.name, "wpnum": "WP-000", "title": name.replace('-', ' ').title(),
+        "module_id": md_path.parent.name, "wpnum": "WP-000", "title": title,
         "category": "体系模块", "version": version, "source": source, "one_line": one_line,
         "abstract": abstract, "capabilities": caps, "formula": formula,
         "footnote": f"本白皮书由 AUTO-WP-FORGE 从 {md_path.name} 自动提炼生成",
