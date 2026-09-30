@@ -1,7 +1,7 @@
 {
   "batch": "WP-MATRIX-20260930",
-  "count": 10,
-  "root_sha256": "34275C07C355B97D39145C2B32F5D534C89C9B4E28D33AA5B62FAE7EA1542381",
+  "count": 11,
+  "root_sha256": "07AFA71D8DACEFE5203611823022C176336A9F40F66C85E00AA074EE2DA2832D",
   "did": "DID-BR-000002",
   "anchor": "Ω₀⊂⊙∞⊂Ω",
   "files": [
@@ -14,6 +14,7 @@
     "wp-008-cte-trinity.html",
     "wp-009-governance.html",
     "wp-010-shield-pipeline.html",
-    "wp-011-unified-orchestrator.html"
+    "wp-011-unified-orchestrator.html",
+    "wp-012-knowledge-association.html"
   ]
 }

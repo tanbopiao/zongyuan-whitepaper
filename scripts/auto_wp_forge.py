@@ -131,6 +131,94 @@ TEMPLATE = '''<!DOCTYPE html>
 </html>
 '''
 
+# ============ 自动提炼（进化2：无需手写meta.json） ============
+def next_wpnum(st: dict) -> str:
+    nums = []
+    for r in st.get("wp", {}).values():
+        n = r.get("wpnum", "")
+        if n.startswith("WP-"):
+            try:
+                nums.append(int(n[3:]))
+            except Exception:
+                pass
+    return f"WP-{max(nums) + 1:03d}" if nums else "WP-011"
+
+def extract_meta_from_md(md_path: Path) -> dict:
+    """从 SKILL.md / README 自动提炼白皮书元数据"""
+    import re
+    text = md_path.read_text(encoding='utf-8')
+    fm = {}
+    m = re.match(r'^---\n(.*?)\n---', text, re.S)
+    if m:
+        for line in m.group(1).splitlines():
+            if ':' in line:
+                k, v = line.split(':', 1)
+                fm[k.strip()] = v.strip().strip('"')
+    name = fm.get('name') or md_path.parent.name
+    version = fm.get('version', 'V1.0')
+    desc = fm.get('description', '')
+    abstract = desc
+    if not abstract:
+        for ln in text.splitlines():
+            ln = ln.strip()
+            if ln and not ln.startswith('#') and len(ln) > 20:
+                abstract = ln
+                break
+    one_line = abstract[:80] + ('…' if len(abstract) > 80 else '')
+    caps = []
+    for m3 in re.finditer(r'^###\s+(.+)$', text, re.M):
+        cap = m3.group(1).strip()
+        after = text[m3.end():].splitlines()
+        d = ''
+        for ln in after[:8]:
+            ln = ln.strip()
+            if ln and not ln.startswith(('#', '-', '|', '>', '```')) and len(ln) > 5:
+                d = ln[:60] + ('…' if len(ln) > 60 else '')
+                break
+        caps.append([cap, d or '核心能力'])
+        if len(caps) >= 8:
+            break
+    if not caps:
+        for m2 in re.finditer(r'^##\s+(.+)$', text, re.M):
+            cap = m2.group(1).strip()
+            if any(k in cap for k in ('能力', '架构', '功能', '层', '域')):
+                after = text[m2.end():].splitlines()
+                d = ''
+                for ln in after[:8]:
+                    ln = ln.strip()
+                    if ln and not ln.startswith(('#', '-', '|', '>', '```')) and len(ln) > 5:
+                        d = ln[:60] + ('…' if len(ln) > 60 else '')
+                        break
+                caps.append([cap, d or '核心能力'])
+                if len(caps) >= 8:
+                    break
+    if not caps:
+        for row in re.findall(r'^\|\s*([^|]{2,24})\s*\|\s*([^|]{6,})', text, re.M):
+            caps.append([row[0].strip(), row[1].strip()[:60]])
+            if len(caps) >= 8:
+                break
+    formula = ''
+    steps = re.findall(r'^步骤\s*\d*\s*[：:]\s*(.+)$', text, re.M)
+    if not steps:
+        steps = re.findall(r'^[一二三四五六七八九十]+、\s*(.{4,30})$', text, re.M)
+    if steps:
+        formula = ' → '.join(s.strip() for s in steps[:7])
+    if not formula:
+        mf = re.search(r'流程[：:]\s*(.+?)(?:\n|$)', text)
+        if mf:
+            formula = mf.group(1).strip()
+    if not formula:
+        formula = '输入 → 处理 → 输出 → 确权 → 归档 → 上报'
+    source = fm.get('source', '')
+    if not source:
+        source = f"体系技能 {name}"
+    return {
+        "module_id": md_path.parent.name, "wpnum": "WP-000", "title": name.replace('-', ' ').title(),
+        "category": "体系模块", "version": version, "source": source, "one_line": one_line,
+        "abstract": abstract, "capabilities": caps, "formula": formula,
+        "footnote": f"本白皮书由 AUTO-WP-FORGE 从 {md_path.name} 自动提炼生成",
+    }
+
 # ============ 工具 ============
 def log(msg):
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
@@ -197,9 +285,25 @@ def main():
         if not mod.is_dir():
             continue
         meta_f = mod / "meta.json"
-        if not meta_f.exists():
-            continue
-        meta = json.loads(meta_f.read_text())
+        gen_f = mod / "meta.generated.json"
+        if meta_f.exists():
+            meta = json.loads(meta_f.read_text())
+            meta_sha = sha256_file(meta_f)
+        else:
+            # 自动提炼：扫描素材文件（无需手写meta.json）
+            src = None
+            for cand in ("source.md", "SKILL.md", "README.md", "source.txt"):
+                if (mod / cand).exists():
+                    src = mod / cand
+                    break
+            if src is None:
+                continue
+            meta = extract_meta_from_md(src)
+            meta["wpnum"] = next_wpnum(st)
+            meta["module_id"] = mod.name
+            gen_f.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding='utf-8')
+            meta_sha = sha256_file(gen_f)
+            log(f"  🔍 自动提炼 {mod.name} → {meta['wpnum']} {meta['title']}")
         module_id = meta.get("module_id") or mod.name
         wpnum = meta.get("wpnum", "WP-000")
         filename = f"{module_id}.html"
@@ -207,7 +311,6 @@ def main():
 
         # 幂等：已生成且未变更 → 跳过
         prev = st["wp"].get(module_id)
-        meta_sha = sha256_file(meta_f)
         if not FORCE and prev and prev["meta_sha"] == meta_sha and out_path.exists():
             continue
 
@@ -262,9 +365,9 @@ def main():
             sh(shutil_copy)
             subprocess.run(["git", "add", "-A"], cwd=REPO_DIR, capture_output=True, text=True)
             msg = f"publish(auto-forge): 新增{','.join(new_wp) or '无'} 变更{','.join(changed) or '无'} 根哈希{root_hash[:12]}"
-            _, _, rc = subprocess.run(["git", "-c", f"user.name={GIT_NAME}", "-c", f"user.email={GIT_EMAIL}",
-                                       "commit", "-m", msg], cwd=REPO_DIR, capture_output=True, text=True)
-            if rc == 0:
+            r = subprocess.run(["git", "-c", f"user.name={GIT_NAME}", "-c", f"user.email={GIT_EMAIL}",
+                                "commit", "-m", msg], cwd=REPO_DIR, capture_output=True, text=True)
+            if r.returncode == 0:
                 out, err, rcp = sh("git push origin master", cwd=REPO_DIR)
                 if rcp != 0:
                     log(f"  ⚠️ push 输出: {out} {err}")
