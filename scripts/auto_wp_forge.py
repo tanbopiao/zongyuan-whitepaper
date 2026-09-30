@@ -165,6 +165,11 @@ def extract_meta_from_md(md_path: Path) -> dict:
                 abstract = ln
                 break
     one_line = abstract[:80] + ('…' if len(abstract) > 80 else '')
+    # 标题：优先从摘要提取中文模块名（xx引擎/体系/内核/中枢/平台/流水线）
+    title = name.replace('-', ' ').title()
+    mz = re.search(r'([\u4e00-\u9fa5]{2,14}(?:引擎|体系|内核|中枢|平台|流水线|机制|架构|基座))', abstract)
+    if mz:
+        title = mz.group(1)
     caps = []
     for m3 in re.finditer(r'^###\s+(.+)$', text, re.M):
         cap = m3.group(1).strip()
@@ -172,7 +177,9 @@ def extract_meta_from_md(md_path: Path) -> dict:
         d = ''
         for ln in after[:8]:
             ln = ln.strip()
-            if ln and not ln.startswith(('#', '-', '|', '>', '```')) and len(ln) > 5:
+            if ln.startswith('-'):
+                ln = ln[1:].strip()
+            if ln and not ln.startswith(('#', '|', '>', '```')) and len(ln) > 5:
                 d = ln[:60] + ('…' if len(ln) > 60 else '')
                 break
         caps.append([cap, d or '核心能力'])
@@ -186,7 +193,9 @@ def extract_meta_from_md(md_path: Path) -> dict:
                 d = ''
                 for ln in after[:8]:
                     ln = ln.strip()
-                    if ln and not ln.startswith(('#', '-', '|', '>', '```')) and len(ln) > 5:
+                    if ln.startswith('-'):
+                        ln = ln[1:].strip()
+                    if ln and not ln.startswith(('#', '|', '>', '```')) and len(ln) > 5:
                         d = ln[:60] + ('…' if len(ln) > 60 else '')
                         break
                 caps.append([cap, d or '核心能力'])
