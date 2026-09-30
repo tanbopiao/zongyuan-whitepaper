@@ -1,7 +1,7 @@
 {
   "batch": "WP-MATRIX-20260930",
-  "count": 11,
-  "root_sha256": "7EBEAEC7A788092A9BD0F896B1C738CDA47B6C03D5E13C7D85FFDFD1290921C5",
+  "count": 29,
+  "root_sha256": "25E658BE6F05DBE0982EC80C18FEDB9C135C1395242CA1B49BA06F0AF65F5060",
   "did": "DID-BR-000002",
   "anchor": "Ω₀⊂⊙∞⊂Ω",
   "files": [
@@ -15,6 +15,24 @@
     "wp-009-governance.html",
     "wp-010-shield-pipeline.html",
     "wp-011-unified-orchestrator.html",
-    "wp-012-knowledge-association.html"
+    "wp-012-knowledge-association.html",
+    "wp-collection-card-generator.html",
+    "wp-compute-scheduler.html",
+    "wp-cte-agent.html",
+    "wp-cte-fusion.html",
+    "wp-data-forge.html",
+    "wp-decision-pipeline.html",
+    "wp-doc-forge.html",
+    "wp-drama-pipeline-sop.html",
+    "wp-fused-kernel.html",
+    "wp-knowledge-retriever.html",
+    "wp-meta-learning-evolution.html",
+    "wp-meta-lock-sop.html",
+    "wp-meta-order-archive.html",
+    "wp-meta-order-lock-archive.html",
+    "wp-meta-order-scheduler.html",
+    "wp-research-pipeline.html",
+    "wp-self-organizing-arch.html",
+    "wp-zongyuan-hub.html"
   ]
 }

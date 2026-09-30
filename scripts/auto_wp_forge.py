@@ -16,12 +16,18 @@ DID-BR-000002 | Ω₀⊂⊙∞⊂Ω | NODE-DEV-DOUBAO-WORK-001
   python3 auto_wp_forge.py            # 全自动执行
   python3 auto_wp_forge.py --dry-run  # 只生成+确权,不推送
   python3 auto_wp_forge.py --force    # 忽略状态,全部重建
+  python3 auto_wp_forge.py --batch <skills_root>  # 批量模式:扫描技能目录所有SKILL.md批量成书(已有白皮书的跳过)
 """
 import os, sys, json, hashlib, time, subprocess, urllib.request, urllib.error
 from pathlib import Path
 
 DRY = '--dry-run' in sys.argv
 FORCE = '--force' in sys.argv
+BATCH = None
+if '--batch' in sys.argv:
+    i = sys.argv.index('--batch')
+    if i + 1 < len(sys.argv):
+        BATCH = Path(sys.argv[i + 1])
 
 # ============ 配置 ============
 BASE = Path('/home/user/ZONGYUAN-ROOT')
@@ -222,11 +228,41 @@ def extract_meta_from_md(md_path: Path) -> dict:
     if not source:
         source = f"体系技能 {name}"
     return {
-        "module_id": md_path.parent.name, "wpnum": "WP-000", "title": title,
+        "module_id": md_path.parent.name, "title": title,
         "category": "体系模块", "version": version, "source": source, "one_line": one_line,
         "abstract": abstract, "capabilities": caps, "formula": formula,
         "footnote": f"本白皮书由 AUTO-WP-FORGE 从 {md_path.name} 自动提炼生成",
     }
+
+# ============ 批量模式（进化2：扫描技能目录批量成书） ============
+SKIPPED_MODULES = {
+    'truth-value-engine', 'causal-singularity-core', 'cte-link', 'drama-pipeline',
+    'shield-pipeline', 'unified-orchestrator', 'knowledge-association-engine',
+}
+
+def seed_from_skills_root(skills_root: Path, st: dict) -> list:
+    """扫描技能根目录,把未成书的 SKILL.md 注入种子目录,返回新种子名列表"""
+    injected = []
+    if not skills_root.exists():
+        log(f"  ⚠️ 技能目录不存在: {skills_root}")
+        return injected
+    for skill_dir in sorted(skills_root.iterdir()):
+        if not skill_dir.is_dir():
+            continue
+        sk = skill_dir / "SKILL.md"
+        if not sk.exists():
+            continue
+        name = skill_dir.name
+        if name in SKIPPED_MODULES or name in st["wp"]:
+            continue
+        seed_mod = SEED_DIR / f"wp-{name}"
+        seed_mod.mkdir(parents=True, exist_ok=True)
+        if not (seed_mod / "source.md").exists():
+            import shutil
+            shutil.copy2(sk, seed_mod / "source.md")
+        injected.append(name)
+        log(f"  📦 注入种子 {name}")
+    return injected
 
 # ============ 工具 ============
 def log(msg):
@@ -286,6 +322,12 @@ def main():
 
     date = time.strftime("%Y%m%d")
     st = load_state()
+
+    # 0) 批量模式：先注入种子
+    if BATCH:
+        log(f"批量模式: 扫描 {BATCH}")
+        seed_from_skills_root(BATCH, st)
+
     new_wp = []
     changed = []
 
@@ -310,11 +352,13 @@ def main():
             meta = extract_meta_from_md(src)
             meta["wpnum"] = next_wpnum(st)
             meta["module_id"] = mod.name
-            gen_f.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding='utf-8')
+            # 写入供复核的生成元数据（不含wpnum，保证幂等键稳定）
+            gen_meta = {k: v for k, v in meta.items() if k != "wpnum"}
+            gen_f.write_text(json.dumps(gen_meta, ensure_ascii=False, indent=2), encoding='utf-8')
             meta_sha = sha256_file(gen_f)
             log(f"  🔍 自动提炼 {mod.name} → {meta['wpnum']} {meta['title']}")
         module_id = meta.get("module_id") or mod.name
-        wpnum = meta.get("wpnum", "WP-000")
+        wpnum = meta.get("wpnum") or next_wpnum(st)
         filename = f"{module_id}.html"
         out_path = REPO_DIR / REPO_SUBDIR / filename
 
