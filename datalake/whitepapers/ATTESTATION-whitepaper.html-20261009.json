@@ -1,0 +1,9 @@
+{
+  "type": "attestation",
+  "asset": "\\showcase\\whitepaper.html",
+  "date": "20261009-0",
+  "sha256": "9e3d41c9827520c5f328de7e618476e08a4bdc5665332dd8374d4c472814baf5",
+  "did": "DID-BR-000002",
+  "anchored": "Ω₀⊂⊙∞⊂Ω",
+  "source": "auto-publish-engine-v2"
+}
