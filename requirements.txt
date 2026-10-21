@@ -1,0 +1,4 @@
+# YuanAgent 核心零硬依赖（纯标准库）。
+# 生产环境语义判别力建议接入 BGE-m3（可选，缺失时自动词法降级）：
+# sentence-transformers>=2.2.0
+# torch

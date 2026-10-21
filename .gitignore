@@ -1,0 +1,11 @@
+# YuanAgent .gitignore
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+# 运行期生成的数据湖（本地持久层，不入库）
+yuan_datalake/
+# 敏感文件（防御性）
+.env
+*.key
+*.pem
