@@ -68,39 +68,10 @@
       "status": "status（经 STATUS_MAP）",
       "type": "category"
     },
-    "merge_conflicts": [
-      {
-        "field": "category",
-        "from": "cloud-legacy",
-        "ignored": "mechanism",
-        "kept": "governance",
-        "rule_id": "MR-MECH-013"
-      },
-      {
-        "field": "category",
-        "from": "cloud-legacy",
-        "ignored": "mechanism",
-        "kept": "governance",
-        "rule_id": "MR-MECH-014"
-      },
-      {
-        "field": "category",
-        "from": "cloud-legacy",
-        "ignored": "mechanism",
-        "kept": "governance",
-        "rule_id": "MR-MECH-015"
-      },
-      {
-        "field": "category",
-        "from": "cloud-legacy",
-        "ignored": "mechanism",
-        "kept": "governance",
-        "rule_id": "MR-MECH-016"
-      }
-    ],
+    "note": "元规则注册中心命名与字段结构统一（P0）",
     "notes": [
       "源缺失字段一律 null，不补造",
-      "MR-MECH-013~016 在云端 rules 与 legacy 双数组重复，合并后单条保留"
+      "MR-MECH-013~016 在云端 rules 与 legacy 双数组重复，合并后单条保留（details 深合并）"
     ],
     "status_map": {
       "ACTIVE": "active",
@@ -111,7 +82,7 @@
       "deprecated": "deprecated",
       "pending_body": "pending_body"
     },
-    "unified_at": null
+    "unified_at": "2026-10-23"
   },
   "registry_id": "ZONGYUAN-META-RULE-REGISTRY-V1",
   "rules": [
