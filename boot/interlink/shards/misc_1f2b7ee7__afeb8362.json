@@ -1,0 +1,1 @@
+{"anchor": "Ω₀⊂⊙∞⊂Ω", "count": 1, "did": "DID-BR-000002", "items": [{"key": "fed.misc.1f2b7ee7", "origin": "consensus.worker", "seq": 1792467864327, "sha256": "5fa21dc7b0a82e559e8450a13a5e05b16bd8bf1d7da938472bceff54ee4ce18b", "updated_at": "1792501452.6715386", "value": "边缘节点通过融合总线写入的新事实，经共识裁决后成为全局真值。"}], "slot": "misc/1f2b7ee7"}
