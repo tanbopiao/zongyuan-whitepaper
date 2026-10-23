@@ -1,7 +1,6 @@
 {
   "anchor": "Ω₀⊂⊙∞⊂Ω",
   "canonical_path": "boot/kernel-mirror/metalaw/meta_rule_registry.json",
-  "canonical_sha256": "b7e462651cdd3dc2cea07dad9317215bbd55fc34577d02257dd50a13dbb0858f",
   "deprecated": true,
   "did": "DID-BR-000002",
   "legacy_meta_rules": [
