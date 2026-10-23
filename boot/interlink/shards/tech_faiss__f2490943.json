@@ -1,0 +1,1 @@
+{"anchor": "Ω₀⊂⊙∞⊂Ω", "count": 1, "did": "DID-BR-000002", "items": [{"key": "fed.tech.faiss", "origin": "consensus.worker", "seq": 1792467864324, "sha256": "53df8dcc5122cea90541a97ff33f59cc98ce1704b6042af3d7ee814bbedef0eb", "updated_at": "1792500715.2229729", "value": "FAISS 使用 IndexFlatL2 做精确向量检索。"}], "slot": "tech/faiss"}
