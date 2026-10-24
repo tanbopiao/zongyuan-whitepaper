@@ -3,8 +3,8 @@
   "did": "DID-BR-000002",
   "trace": "Ω₀⊂⊙∞⊂Ω",
   "generated_at": "2026-10-24",
-  "revision": 2,
-  "revision_note": "造枢升 v1.0.1：修复平台审核驳回「缺少必需资源」——清除对外部技能从属引用，预检能力内联为包内 scripts/precheck_expert_pack.py，资产包完全自包含",
+  "revision": 3,
+  "revision_note": "造枢升 v1.0.2：修复平台审核驳回「profession.zh 重名」——头衔改为鲁班造物专家（Luban Master Artificer，用户指定）；displayName 造枢不变",
   "batches": {
     "skills": [
       {
@@ -93,8 +93,8 @@
       },
       {
         "file": "skills/skill-and-expert-pipeline.zip",
-        "size": 15210,
-        "sha256": "bccdf4b347479e0455baf3341d1cf6e9f07f9cafee84e8c14a3e7a52a56bdc70",
+        "size": 15209,
+        "sha256": "1371ecdd88c6c82679d916f8941907c4ae707ea14fbb3d39a3f7ba2819f4b000",
         "inner_files": 5,
         "secret_hits": []
       }
@@ -108,9 +108,9 @@
         "secret_hits": []
       },
       {
-        "file": "experts/造枢_v1.0.1.zip",
-        "size": 35564,
-        "sha256": "f89daac48e6bb7eb201d66b940ca07a54c7902a49601a098274e8e9627258065",
+        "file": "experts/造枢_v1.0.2.zip",
+        "size": 35629,
+        "sha256": "bed43931f67a1799c6feb656a2f31f7c83cd39b97b53abeefa0446850b515cf2",
         "inner_files": 9,
         "secret_hits": []
       }
