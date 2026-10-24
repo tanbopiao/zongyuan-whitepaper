@@ -3,6 +3,8 @@
   "did": "DID-BR-000002",
   "trace": "Ω₀⊂⊙∞⊂Ω",
   "generated_at": "2026-10-24",
+  "revision": 2,
+  "revision_note": "造枢升 v1.0.1：修复平台审核驳回「缺少必需资源」——清除对外部技能从属引用，预检能力内联为包内 scripts/precheck_expert_pack.py，资产包完全自包含",
   "batches": {
     "skills": [
       {
@@ -91,9 +93,9 @@
       },
       {
         "file": "skills/skill-and-expert-pipeline.zip",
-        "size": 9800,
-        "sha256": "2841447d0c992e6e26d3cfd1fa6abbbe3675214a7b911c2c9b77583d8ce8ee3e",
-        "inner_files": 4,
+        "size": 15210,
+        "sha256": "bccdf4b347479e0455baf3341d1cf6e9f07f9cafee84e8c14a3e7a52a56bdc70",
+        "inner_files": 5,
         "secret_hits": []
       }
     ],
@@ -106,10 +108,10 @@
         "secret_hits": []
       },
       {
-        "file": "experts/造枢_v1.0.0.zip",
-        "size": 30343,
-        "sha256": "b1da3d76b2f14a33ed18d3f65ee6e92a5b6e4aa58c8a8b627c6f4030d9ff0f8a",
-        "inner_files": 8,
+        "file": "experts/造枢_v1.0.1.zip",
+        "size": 35564,
+        "sha256": "f89daac48e6bb7eb201d66b940ca07a54c7902a49601a098274e8e9627258065",
+        "inner_files": 9,
         "secret_hits": []
       }
     ]
