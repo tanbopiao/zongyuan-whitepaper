@@ -3,8 +3,8 @@
   "did": "DID-BR-000002",
   "trace": "Ω₀⊂⊙∞⊂Ω",
   "generated_at": "2026-10-24",
-  "revision": 3,
-  "revision_note": "造枢升 v1.0.2：修复平台审核驳回「profession.zh 重名」——头衔改为鲁班造物专家（Luban Master Artificer，用户指定）；displayName 造枢不变",
+  "revision": 4,
+  "revision_note": "造枢升 v1.0.3：修复平台审核三驳「专家名称 craft-master 已被占用」——英文标识改为体系独有命名 yuanji-zaoshu（元极+造枢），技能同步改名 yuanji-zaoshu-pipeline；命名纪律写入元法则 META-LAW-LEARN-FIRST-V1.0 D6（V1.1）",
   "batches": {
     "skills": [
       {
@@ -92,9 +92,9 @@
         "secret_hits": []
       },
       {
-        "file": "skills/skill-and-expert-pipeline.zip",
-        "size": 15209,
-        "sha256": "1371ecdd88c6c82679d916f8941907c4ae707ea14fbb3d39a3f7ba2819f4b000",
+        "file": "skills/yuanji-zaoshu-pipeline.zip",
+        "size": 16697,
+        "sha256": "439db07dcb7656984f04c7f64b97cd2e17bbf950d7497e59021019bfff59f82b",
         "inner_files": 5,
         "secret_hits": []
       }
@@ -108,9 +108,9 @@
         "secret_hits": []
       },
       {
-        "file": "experts/造枢_v1.0.2.zip",
-        "size": 35629,
-        "sha256": "bed43931f67a1799c6feb656a2f31f7c83cd39b97b53abeefa0446850b515cf2",
+        "file": "experts/造枢_v1.0.3.zip",
+        "size": 37529,
+        "sha256": "073f0aefa3383670d66a347419e3e01276d2047864b449288b42e1276eb06e4a",
         "inner_files": 9,
         "secret_hits": []
       }
