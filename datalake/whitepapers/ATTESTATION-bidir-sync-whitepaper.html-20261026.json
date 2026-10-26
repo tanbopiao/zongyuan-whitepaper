@@ -1,0 +1,9 @@
+{
+  "type": "attestation",
+  "asset": "bidir-sync-whitepaper.html",
+  "sha256": "a087926130d63b92f3b322c84f5c41e03fcb19f86db23ec7bea4f358f13aaa04",
+  "did": "DID-BR-000002",
+  "anchored": "Ω₀⊂⊙∞⊂Ω",
+  "date": "20261026T0",
+  "source": "publish_wp_modelscope.py"
+}
