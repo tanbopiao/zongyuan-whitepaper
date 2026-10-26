@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZONGYUAN-ROOT 私有化部署方案白皮书 V1.0</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='%23c9a961' font-family='serif'%3EΩ%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#070b14; --bg2:#0b1220; --panel:#0e1626;
+  --line:#1c2a44; --ink:#dbe4f0; --mut:#7d8ca8; --dim:#4b5a78;
+  --gold:#c9a961; --gold2:#e8d5a3; --teal:#4fb3a6;
+  --ok:#3ecf8e; --warn:#f0b35c; --grid:#16203a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.75;font-size:15px;overflow-x:hidden}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+section{position:relative;padding:56px 0}
+/* 背景网格 */
+.bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.35}
+.bg-grid::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(1000px 500px at 70% -10%,rgba(201,169,97,.10),transparent 60%),
+             radial-gradient(800px 400px at 10% 20%,rgba(79,179,166,.06),transparent 60%)}
+
+/* 封面 */
+.cover{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative}
+.cover .anchor{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);
+  padding:7px 16px;border-radius:999px;font-size:12.5px;letter-spacing:2px;color:var(--gold);
+  background:rgba(201,169,97,.06);width:fit-content;margin-bottom:28px}
+.cover h1{font-size:clamp(30px,5.6vw,52px);font-weight:700;line-height:1.22;letter-spacing:.5px;max-width:15em}
+.cover h1 .hl{background:linear-gradient(120deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cover .sub{font-size:clamp(15px,2.4vw,19px);color:var(--mut);margin-top:18px;max-width:34em}
+.cover .meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;font-size:12.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:22px}
+.cover .meta b{color:var(--gold)}
+.scrollhint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--dim);font-size:12px;letter-spacing:3px;animation:float 2.4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* 章节头 */
+.sec-h{display:flex;align-items:baseline;gap:16px;margin-bottom:34px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.sec-h .no{font-family:Georgia,serif;font-size:15px;color:var(--gold);letter-spacing:1px}
+.sec-h h2{font-size:clamp(21px,3.4vw,29px);font-weight:650;letter-spacing:.5px}
+.sec-h .en{margin-left:auto;color:var(--dim);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+
+/* 三层架构 */
+.layers{display:flex;flex-direction:column;gap:14px}
+.layer{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:6px;
+  padding:20px 24px;background:linear-gradient(140deg,var(--panel),#0c1424)}
+.layer .t{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:650}
+.layer .tag{font-size:11px;color:var(--gold);border:1px solid var(--line);padding:2px 10px;border-radius:4px;letter-spacing:1px}
+.layer p{color:var(--mut);font-size:14px;margin-top:8px}
+.layer .core{font-size:12px;color:var(--teal);margin-top:6px}
+
+/* 架构图 */
+.flow{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:28px;margin-top:6px}
+.fstep{display:flex;flex-direction:column;gap:0}
+.fnode{border:1px solid var(--line);border-radius:6px;padding:12px 16px;background:#0d1526;font-size:14px;text-align:center}
+.fnode small{display:block;color:var(--mut);font-size:11.5px;margin-top:3px}
+.farrow{height:22px;position:relative}
+.farrow::after{content:"";position:absolute;left:50%;top:2px;width:1px;height:16px;background:var(--gold)}
+.farrow::before{content:"";position:absolute;left:50%;top:17px;width:7px;height:7px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:translateX(-50%) rotate(45deg)}
+.frow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+.frow .fnode{background:#0a1120;font-size:12.5px}
+.frow .fnode small{font-size:11px}
+
+/* 指标 */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px;text-align:center}
+.kpi .v{font-size:30px;font-weight:700;color:var(--gold);font-family:Georgia,serif}
+.kpi .l{font-size:12px;color:var(--mut);margin-top:6px}
+
+/* 通道卡 */
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ch{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:var(--panel)}
+.ch .n{font-size:15px;font-weight:600;color:var(--gold)}
+.ch .d{font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.6}
+.ch .stat{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--ok);margin-top:10px}
+.ch .stat::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
+
+/* 部署拓扑 */
+.topo{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.topo .cloud{border-bottom:1px dashed var(--line);padding:22px 24px;background:#0d1526}
+.topo .cloud .cap{font-size:12px;letter-spacing:1.5px;color:var(--gold);margin-bottom:14px}
+.topo .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.topo .svc-item{border:1px solid var(--line);border-radius:5px;padding:10px 12px;background:#0a1120;font-size:12.5px}
+.topo .svc-item .port{color:var(--teal);font-family:Consolas,monospace}
+.topo .link{padding:18px 24px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mut);background:var(--panel)}
+.topo .link .arr{color:var(--gold);letter-spacing:2px}
+
+/* 时间轴 grid 三列：时间 | 轴(圆点) | 内容，0px 对齐 */
+.tl{margin-top:10px}
+.tl-row{display:grid;grid-template-columns:110px 30px 1fr;column-gap:8px}
+.tl-row + .tl-row{border-top:1px solid var(--line);margin-top:26px;padding-top:26px}
+.tl-row .ph{font-size:13px;color:var(--gold);letter-spacing:1px;text-align:right;padding-top:2px}
+.tl-mid{position:relative;display:flex;justify-content:center}
+.tl-mid::before{content:"";position:absolute;top:0;bottom:-6px;width:2px;background:linear-gradient(var(--gold),var(--teal));opacity:.6}
+.tl-row:last-child .tl-mid::before{bottom:auto;height:100%}
+.tl-mid .dot{position:absolute;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);z-index:1}
+.tl-cnt h3{font-size:17px;font-weight:600;margin:0 0 6px}
+.tl-cnt p{color:var(--mut);font-size:14px;line-height:1.7}
+
+/* 清单 */
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:13.5px}
+.check::before{content:"";flex-shrink:0;width:16px;height:16px;border:1.5px solid var(--gold);border-radius:3px;margin-top:2px}
+
+/* 报价 */
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pr{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px;position:relative}
+.pr.featured{border-color:var(--gold);box-shadow:0 0 30px rgba(201,169,97,.12)}
+.pr .pn{font-size:14px;color:var(--gold);letter-spacing:1px}
+.pr .pd{font-size:13px;color:var(--mut);margin:6px 0 16px;min-height:3.4em}
+.pr .pl{font-size:12px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;line-height:1.7}
+
+/* 风险 */
+.risk{display:grid;gap:10px}
+.risk-item{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:6px;padding:14px 18px;background:var(--panel)}
+.risk-item b{color:var(--warn);font-size:13.5px}
+.risk-item span{color:var(--mut);font-size:13.5px;margin-left:8px}
+
+/* 尾 */
+.foot{border-top:1px solid var(--line);margin-top:30px;padding:30px 0 40px;text-align:center;color:var(--dim);font-size:12.5px;letter-spacing:1px}
+.foot .sig{color:var(--gold);font-size:14px;margin-bottom:8px}
+
+@media(max-width:700px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .frow{grid-template-columns:repeat(2,1fr)}
+  .checks,.price{grid-template-columns:1fr}
+  .cover{min-height:78vh}
+  .sec-h .en{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<!-- ===== 封面 ===== -->
+<section class="cover">
+  <div class="wrap">
+    <span class="anchor">Ω₀ ⊂ ⊙∞ ⊂ Ω · 火斗云智 AIOS</span>
+    <h1>ZONGYUAN-ROOT<br><span class="hl">私有化部署方案</span>白皮书</h1>
+    <p class="sub">免费算力聚合调度 · AI 生产流水线可视化 · 内容资产全域展示闭环——一套可落地、可报价、可续费的 AIGC 生产能力私有化交付方案。</p>
+    <div class="meta">
+      <span>版本 <b>V1.0</b></span>
+      <span>日期 <b>2026-10-26</b></span>
+      <span>DID <b>DID-BR-000002</b></span>
+      <span>节点 <b>ZR-NODE-DC2E51C0</b></span>
+      <span>自治 <b>Lv9</b> · 权限 <b>L4</b> · 工程化 <b>Lv7</b></span>
+    </div>
+  </div>
+  <div class="scrollhint">向下阅读</div>
+</section>
+
+<!-- ===== 一、定位 ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-h"><span class="no">01</span><h2>方案定位与目标客户</h2><span class="en">Positioning</span></div>
+    <div class="checks">
+      <div class="check">面向预算充足、有私有化与合规要求的企业客户</div>
+      <div class="check">内容工作室 / 短剧团队：批量生产视觉物料，拒绝长期付费算力</div>
+      <div class="check">文旅 / 政企：数据隔离与合规要求，需私有化部署</div>
+      <div class="check">教育 / 服务机构：可演示、可复制的 AI 生产展示面</div>
+    </div>
+    <p style="color:var(--mut);font-size:14px;margin-top:24px;line-height:1.9">
+      用<strong style="color:var(--gold)">免费算力池调度 + 可视化流水线 + 资产闭环</strong>三层可商品化资产，
+      把 AIGC 生产能力做成标准产品：看得见的流程、可复算的产出、可续费的服务。
+    </p>
+  </div>
+</section>
+
+<!-- ===== 二、三层资产 ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-h"><span class="no">02</span><h2>三层可商品化资产</h2><span class="en">Asset Layers</span></div>
+    <div class="layers">
+      <div class="layer">
+        <div class="t">L3 · 内容资产全域展示闭环</div>
+        <p>生产 → 官网 / 魔搭 / AtomGit 自动发布 → 资产沉淀 → 再喂回生产。内容创业者的运营杠杆。</p>
+      </div>
+      <div class="layer">
+        <div class="t">L2 · AI 生产流水线 <span class="tag">可视化产品</span></div>
+        <p>剧本 → 分镜 → 关键帧 → 视频 → 发布全流程可视化，非后台脚本——用户看得见流程才有付费意愿。</p>
+      </div>
+      <div class="layer">
+        <div class="t">L1 · 免费算力聚合调度层 <span class="tag">核心护城河</span></div>
+        <p>多平台免费额度聚合 + 轮流调度 + 按需分配 + 最小消耗控制。大厂不做免费额度聚合，抢生态缝隙。</p>
+        <div class="core">差异化不在"多智能体编排"，而在被揉进三层能力里的可商品化资产组合。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 三、系统架构 ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-h"><span class="no">03</span><h2>系统架构</h2><span class="en">Architecture</span></div>
+    <div class="flow">
+      <div class="fstep">
+        <div class="fnode">对话原始素材</div>
+        <div class="farrow"></div>
+        <div class="fnode">记忆预处理轻量算子<small>提取 / 去重 / 冲突合并 / 打分 / 遗忘标记</small></div>
+        <div class="farrow"></div>
+        <div class="fnode">Z 单元记忆提案</div>
+        <div class="farrow"></div>
+        <div class="fnode">多节点联邦共识投票<small>BFT 共识 · 容忍 1 恶意节点</small></div>
+        <div class="farrow"></div>
+        <div class="fnode">SFMP 联邦记忆池入库<small>价值衰减 + 自动淘汰</small></div>
+        <div class="farrow"></div>
+        <div class="fnode">云端中枢 · 全域展示<small>官网 / 魔搭 / AtomGit</small></div>
+      </div>
+      <div class="frow">
+        <div class="fnode">brain-proxy 网关<small>:18081</small></div>
+        <div class="fnode">关键帧生图引擎<small>免费 Agnes</small></div>
+        <div class="fnode">短剧量产服务<small>:8086</small></div>
+        <div class="fnode">真值蒸馏<small>local_truth_pipeline</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 四、免费算力池 ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-h"><span class="no">04</span><h2>免费算力池聚合调度</h2><span class="en">Free Compute Pool</span></div>
+    <div class="kpis" style="margin-bottom:22px">
+      <div class="kpi"><div class="v">4+</div><div class="l">已整合免费通道</div></div>
+      <div class="kpi"><div class="v">0</div><div class="l">默认付费额度消耗</div></div>
+      <div class="kpi"><div class="v">9:16</div><div class="l">竖屏实时出图</div></div>
+    </div>
+    <div class="ch-grid">
+      <div class="ch"><div class="n">Agnes 生图</div><div class="d">agnes-image-2.5-flash，9:16 竖屏实时产出关键帧</div><span class="stat">实测可用</span></div>
+      <div class="ch"><div class="n">ERNIE 免费</div><div class="d">AI Studio token，对话 + text-embedding 向量</div><span class="stat">实测可用</span></div>
+      <div class="ch"><div class="n">GLM-4-Flash</div><div class="d">智谱 / 双通道兜底，推理轻量</div><span class="stat">双通道兜底</span></div>
+      <div class="ch"><div class="n">魔搭 / 火山方舟</div><div class="d">按需通道，备用扩容</div><span class="stat">按需</span></div>
+    </div>
+    <div class="risk" style="margin-top:22px">
+      <div class="risk-item"><b>调度策略</b><span>按需调用、空闲释放，不常驻大模型；免费优先，付费仅作保底且默认禁用；单通道限流自动降级，单帧失败不阻断整批；每日心跳巡检通道健康。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 五、部署形态 ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-h"><span class="no">05</span><h2>私有化部署形态</h2><span class="en">Deployment</span></div>
+    <div class="topo">
+      <div class="cloud">
+        <div class="cap">客户云服务器 · 单机稳态基线（4G CPU / 无 GPU）</div>
+        <div class="svc">
+          <div class="svc-item">brain-proxy 网关 <span class="port">:18081</span></div>
+          <div class="svc-item">短剧生产服务 <span class="port">:8086</span></div>
+          <div class="svc-item">向量库服务 <span class="port">:8003</span></div>
+          <div class="svc-item">政务生产 <span class="port">:8201/8203/8400</span></div>
+          <div class="svc-item">nginx 反代 + 官网展示</div>
+        </div>
+      </div>
+      <div class="link"><span class="arr">⟷</span> SSH / HTTPS 双鉴权 · ZONGYUAN-ROOT 联邦节点 · 云端中枢</div>
+    </div>
+    <div class="risk" style="margin-top:22px">
+      <div class="risk-item"><b>安全隔离</b><span>META-ISO-051 内外隔离铁律，生产数据不出内网，可满足政企敏感业务合规。</span></div>
+      <div class="risk-item"><b>部署通道</b><span>zr_deploy 引擎三通道：ssh（scp 落盘 + curl 实测 200）· verify（curl 实测，禁止"应该 OK"）· approval（审批名单放行）。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 六、交付与报价 ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-h"><span class="no">06</span><h2>交付物与报价框架</h2><span class="en">Deliverables</span></div>
+    <div class="checks" style="margin-bottom:24px">
+      <div class="check">私有化部署包（脚本 + 服务 + 配置，一键拉起）</div>
+      <div class="check">可视化展示面（自治仪表盘 + 关键帧在线体验页）</div>
+      <div class="check">生产流水线全链路（关键帧 / 短剧量产 / 真值蒸馏）</div>
+      <div class="check">免费算力调度层（多通道聚合 + 自动降级）</div>
+    </div>
+    <div class="price">
+      <div class="pr"><div class="pn">基础部署</div><div class="pd">私有化部署 + 展示面，一次性实施费</div><div class="pl">服务器开通<br>网关 / 展示面拉起<br>端到端验证 200</div></div>
+      <div class="pr featured"><div class="pn">生产增强</div><div class="pd">免费算力调度 + 流水线，实施费 + 年维护</div><div class="pl">算力聚合调度层<br>关键帧 / 短剧流水线<br>联邦记忆池 + 蒸馏<br>每日自治巡检</div></div>
+      <div class="pr"><div class="pn">全域运营</div><div class="pd">内容资产展示闭环，订阅制</div><div class="pl">自动发布链路<br>稳定性 SLA<br>续费评估</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 七、实施路线 ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-h"><span class="no">07</span><h2>实施路线</h2><span class="en">Roadmap</span></div>
+    <div class="tl">
+      <div class="tl-row"><div class="ph">阶段 1 · 第 1 周</div><div class="tl-mid"><span class="dot"></span></div><div class="tl-cnt"><h3>基线部署</h3><p>服务器开通 + 网关 / 展示面拉起 + 端到端验证（HTTP 200 + 出图实测）。</p></div></div>
+      <div class="tl-row"><div class="ph">阶段 2 · 第 2 周</div><div class="tl-mid"><span class="dot"></span></div><div class="tl-cnt"><h3>生产增强</h3><p>接入免费算力调度 + 关键帧 / 短剧流水线 + 联邦记忆池 + 真值蒸馏 + 每日自治巡检。</p></div></div>
+      <div class="tl-row"><div class="ph">阶段 3 · 第 3 周</div><div class="tl-mid"><span class="dot"></span></div><div class="tl-cnt"><h3>全域运营</h3><p>内容资产闭环 + 自动发布 + 运维交接 + 稳定性 SLA + 续费评估。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 八、稳态指标 ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-h"><span class="no">08</span><h2>稳态指标与运维</h2><span class="en">Steady State</span></div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">12</div><div class="l">生产流水线巡检</div></div>
+      <div class="kpi"><div class="v">6776</div><div class="l">向量库条目</div></div>
+      <div class="kpi"><div class="v">57</div><div class="l">结构化元法则</div></div>
+      <div class="kpi"><div class="v">110k+</div><div class="l">云端真值累计</div></div>
+      <div class="kpi"><div class="v">0%</div><div class="l">今日概念漂移</div></div>
+      <div class="kpi"><div class="v">200</div><div class="l">展示面 HTTP 实测</div></div>
+    </div>
+    <div class="risk" style="margin-top:22px">
+      <div class="risk-item"><b>运维闭环</b><span>每日自治巡检（27 算子 · 十层依赖拓扑）· 每日锁档续期 · 心跳监控自动切换（云端主备 / OCTOP 兜底）· 免费通道健康巡检 + 自动降级。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 九、风险合规 ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-h"><span class="no">09</span><h2>风险与合规</h2><span class="en">Risk &amp; Compliance</span></div>
+    <div class="risk">
+      <div class="risk-item"><b>免费通道配额波动</b><span>以"多通道聚合 + 自动降级"兜底，不阻断生产。</span></div>
+      <div class="risk-item"><b>数据隔离</b><span>META-ISO-051 内外隔离，生产数据不出内网。</span></div>
+      <div class="risk-item"><b>政企合规</b><span>敏感业务走私有化，不依赖外网大模型。</span></div>
+      <div class="risk-item"><b>成本红线</b><span>默认免费通道，付费额度仅作保底开关。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 尾 ===== -->
+<div class="wrap">
+  <div class="foot">
+    <div class="sig">Ω₀ ⊂ ⊙∞ ⊂ Ω</div>
+    DID-BR-000002 · ZR-NODE-DC2E51C0 · 自治 Lv9 · 权限 L4 · 工程化 Lv7 · 火斗云智 AIOS<br>
+    ZONGYUAN-ROOT 私有化部署方案白皮书 V1.0 · 2026-10-26
+  </div>
+</div>
+
+</body>
+</html>
