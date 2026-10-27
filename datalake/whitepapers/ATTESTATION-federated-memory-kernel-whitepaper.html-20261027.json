@@ -1,0 +1,9 @@
+{
+  "type": "attestation",
+  "asset": "federated-memory-kernel-whitepaper.html",
+  "sha256": "5e47842f68c745effb673e290b82df87e396b49d1ba201b0f490b7b18c925c53",
+  "did": "DID-BR-000002",
+  "anchored": "Ω₀⊂⊙∞⊂Ω",
+  "date": "20261027T0",
+  "source": "publish_wp_modelscope.py"
+}
