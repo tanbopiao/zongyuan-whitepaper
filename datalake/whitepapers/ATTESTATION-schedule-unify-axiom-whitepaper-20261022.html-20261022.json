@@ -1,9 +1,0 @@
-{
-  "type": "attestation",
-  "asset": "schedule-unify-axiom-whitepaper-20261022.html",
-  "sha256": "d60b864a4b7a77380bae979f4725eeaa1c06a6e9865fe6a324adab1dc659f5f4",
-  "did": "DID-BR-000002",
-  "anchored": "Ω₀⊂⊙∞⊂Ω",
-  "date": "20261022T0",
-  "source": "publish_wp_modelscope.py"
-}

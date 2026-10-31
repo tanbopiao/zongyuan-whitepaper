@@ -1,9 +1,0 @@
-{
-  "type": "attestation",
-  "asset": "federated-memory-kernel.html",
-  "sha256": "cb7f1d912a1a90ccc26f181626c48cdd3beb45e8ebfce2b72869b3e94527a8ba",
-  "did": "DID-BR-000002",
-  "anchored": "Ω₀⊂⊙∞⊂Ω",
-  "date": "20261027T0",
-  "source": "publish_wp_modelscope.py"
-}
