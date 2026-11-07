@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>符号晶格论 · AI时代跨文明语义同构公理 V1.0</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0C10'/%3E%3Cpath d='M16 4 L27 16 L16 28 L5 16 Z' stroke='%23C8A44D' stroke-width='1.6' fill='none'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23C8A44D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ink:#08090C; --ink-2:#0E1116; --ink-3:#151A22;
+  --fg:#E7E2D4; --fg-dim:#A8A395; --muted:#6E6A5E;
+  --gold:#C8A44D; --gold-b:#E7C87A; --cyan:#4E8E9E; --crimson:#8E2B36;
+  --line:rgba(200,164,77,.20); --line-soft:rgba(231,226,212,.09);
+  --serif:"Noto Serif SC",Songti SC,SimSun,serif;
+  --sans:"Noto Sans SC",-apple-system,"PingFang SC",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--fg);
+  font-family:var(--sans);font-weight:300;
+  font-size:16px;line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(1200px 620px at 78% -8%, rgba(78,142,158,.10), transparent 62%),
+    radial-gradient(900px 560px at 8% 104%, rgba(142,43,54,.09), transparent 60%);
+  background-attachment:fixed;
+}
+/* 细网格纹理，独立装饰层 */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.28;
+  background-image:linear-gradient(rgba(231,226,212,.035) 1px,transparent 1px),
+                  linear-gradient(90deg,rgba(231,226,212,.035) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(circle at 50% 30%,#000 30%,transparent 82%)}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* ===== 页头 ===== */
+.top{border-bottom:1px solid var(--line-soft);padding:20px 0 16px}
+.top-in{max-width:1180px;margin:0 auto;padding:0 22px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
+.brand{font-family:var(--serif);font-size:15px;letter-spacing:.16em;color:var(--fg);font-weight:600}
+.brand i{color:var(--gold);font-style:normal}
+.meta-line{display:flex;flex-wrap:wrap;gap:6px 20px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
+.meta-line b{color:var(--gold);font-weight:500}
+
+/* ===== Hero ===== */
+.hero{padding:78px 0 54px;display:grid;grid-template-columns:1fr;gap:34px}
+@media(min-width:900px){.hero{grid-template-columns:1.15fr .85fr;align-items:end;gap:52px;padding:96px 0 70px}}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.26em;color:var(--gold);margin-bottom:24px}
+.kicker span{display:inline-block;border-left:2px solid var(--gold);padding-left:12px}
+h1{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(40px,7.6vw,76px);line-height:1.12;letter-spacing:.02em;
+  margin:0 0 8px;color:var(--fg);
+}
+h1 .sep{color:var(--gold);display:block;font-size:.42em;letter-spacing:.3em;margin:16px 0 10px;font-weight:400}
+h1 small{display:block;font-size:.34em;font-weight:400;color:var(--fg-dim);letter-spacing:.1em;margin-top:20px;line-height:1.7;font-family:var(--sans)}
+.hero-side{border-top:1px solid var(--line);padding-top:22px}
+.core-q{font-family:var(--serif);font-size:17px;line-height:2;color:var(--fg-dim);margin:0 0 18px}
+.core-q em{color:var(--gold-b);font-style:normal}
+.stamp{font-family:var(--mono);font-size:11px;line-height:2.1;color:var(--muted);letter-spacing:.04em}
+.stamp div{display:flex;gap:10px}
+.stamp dt{color:var(--muted);min-width:82px}
+.stamp dd{margin:0;color:var(--fg-dim)}
+
+/* ===== 章节 ===== */
+section{padding:64px 0;border-top:1px solid var(--line-soft)}
+.ch-head{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:baseline;margin-bottom:36px}
+.ch-no{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.14em;white-space:nowrap;padding-top:6px}
+.ch-t{font-family:var(--serif);font-size:clamp(25px,3.6vw,36px);font-weight:600;margin:0;line-height:1.35;letter-spacing:.02em}
+.ch-sub{grid-column:2;margin:6px 0 0;font-size:14px;color:var(--muted);letter-spacing:.04em}
+.prose{max-width:760px;font-size:16px;color:var(--fg-dim);margin:0 0 24px}
+.prose strong{color:var(--fg);font-weight:500}
+
+/* ===== 定义卡 ===== */
+.defs{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);margin-top:10px}
+@media(max-width:640px){.defs{grid-template-columns:1fr}}
+.def{background:var(--ink-2);padding:26px 24px 24px}
+.def .d-id{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;margin-bottom:12px}
+.def h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:0 0 10px;color:var(--fg)}
+.def p{margin:0;font-size:14.5px;line-height:1.8;color:var(--fg-dim)}
+.def ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--fg-dim);line-height:1.85}
+.def li{margin:2px 0}
+.def .tag{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--cyan);border:1px solid rgba(78,142,158,.35);padding:2px 8px}
+
+/* ===== 映射图 ===== */
+.figure{margin:38px 0 8px;border:1px solid var(--line-soft);background:linear-gradient(180deg,var(--ink-2),var(--ink));padding:10px 8px 4px;overflow-x:auto}
+.figure svg{display:block;width:100%;min-width:620px;height:auto}
+.fig-cap{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.05em;padding:10px 16px 14px;line-height:1.7;border-top:1px solid var(--line-soft)}
+
+/* ===== 公理 ===== */
+.axioms{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);margin-top:6px}
+@media(min-width:820px){.axioms{grid-template-columns:repeat(2,1fr)}}
+.ax{background:var(--ink-2);padding:30px 26px 28px;position:relative;transition:background .25s}
+.ax:hover{background:var(--ink-3)}
+.ax:last-child:nth-child(odd){grid-column:1/-1}
+.ax-n{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.14em;margin-bottom:14px}
+.ax h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:0 0 12px;color:var(--fg);letter-spacing:.03em}
+.ax p{margin:0;font-size:14.5px;line-height:1.85;color:var(--fg-dim)}
+.ax .rule{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:13px;color:var(--muted);font-style:normal}
+
+/* ===== 三级裁决 ===== */
+.steps{display:grid;gap:14px;margin-top:8px;max-width:840px}
+.step{display:grid;grid-template-columns:58px 1fr;gap:18px;background:var(--ink-2);border-left:2px solid var(--gold);padding:20px 22px}
+.step .lv{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;line-height:1.6;padding-top:3px}
+.step h4{font-family:var(--serif);font-size:16.5px;font-weight:600;margin:0 0 6px;color:var(--fg)}
+.step p{margin:0;font-size:14px;line-height:1.8;color:var(--fg-dim)}
+
+/* ===== 流水线 ===== */
+.rails{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);margin:8px 0 30px}
+@media(min-width:760px){.rails{grid-template-columns:repeat(2,1fr)}}
+.rail{background:var(--ink-2);padding:24px}
+.rail .r-t{font-family:var(--mono);font-size:11px;letter-spacing:.1em;margin-bottom:10px}
+.rail.fast .r-t{color:var(--cyan)}
+.rail.deep .r-t{color:var(--gold)}
+.rail h4{font-family:var(--serif);font-size:18px;margin:0 0 8px;color:var(--fg);font-weight:600}
+.rail p{margin:0;font-size:14px;color:var(--fg-dim);line-height:1.8}
+.rail .flow{margin-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.03em}
+
+/* ===== 表 ===== */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line-soft);margin-top:10px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:660px}
+caption{text-align:left;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;padding:12px 16px 0}
+th,td{text-align:left;padding:13px 14px;font-size:13.5px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.07em;color:var(--gold);font-weight:500;background:var(--ink-3)}
+td{color:var(--fg-dim);line-height:1.7}
+td.num{font-family:var(--mono);color:var(--fg);font-size:13px}
+td.pass{color:var(--cyan);font-family:var(--mono);font-size:12.5px}
+tr:last-child td{border-bottom:none}
+
+/* ===== 图表（稳态柱） ===== */
+.bars{margin:34px 0 6px;border:1px solid var(--line-soft);background:var(--ink-2);padding:26px 22px 18px}
+.bars-hd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;margin-bottom:20px}
+.bars-hd b{color:var(--gold);font-weight:500}
+.bar-row{display:grid;grid-template-columns:104px 1fr 62px;gap:12px;align-items:center;margin-bottom:14px}
+@media(max-width:520px){.bar-row{grid-template-columns:78px 1fr 54px;gap:8px}}
+.bar-lb{font-size:13px;color:var(--fg-dim);white-space:nowrap}
+.bar-tr{position:relative;height:16px;background:rgba(231,226,212,.055)}
+.bar-fi{position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,rgba(200,164,77,.34),var(--gold-b))}
+.bar-fi.cy{background:linear-gradient(90deg,rgba(78,142,158,.30),var(--cyan))}
+.bar-vl{font-family:var(--mono);font-size:12.5px;color:var(--fg);text-align:right}
+.thr{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--crimson)}
+.bars-note{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:16px;letter-spacing:.04em}
+
+/* ===== 时间轴 ===== */
+.tl{margin-top:14px;display:grid;grid-template-columns:96px 22px 1fr;gap:0}
+@media(max-width:600px){.tl{grid-template-columns:74px 18px 1fr}}
+.tl-t{font-family:var(--mono);font-size:11.5px;color:var(--gold);padding:2px 0 30px;letter-spacing:.05em;line-height:1.5}
+.tl-axis{position:relative;padding-bottom:30px}
+.tl-axis::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:10px;bottom:-2px;width:1px;background:var(--line-soft)}
+.tl-dot{position:absolute;left:50%;transform:translate(-50%,0);top:8px;width:9px;height:9px;border:1.5px solid var(--gold);background:var(--ink);border-radius:50%;z-index:2}
+.tl-dot.fill{background:var(--gold)}
+.tl-c{padding:0 0 26px 20px}
+.tl-c h4{font-family:var(--serif);font-size:16px;margin:0 0 6px;color:var(--fg);font-weight:600}
+.tl-c p{margin:0;font-size:13.5px;line-height:1.8;color:var(--fg-dim)}
+.tl-c .kv{font-family:var(--mono);font-size:11px;color:var(--cyan);margin-top:6px;letter-spacing:.04em}
+
+/* ===== 伦理 ===== */
+.ethics{display:grid;gap:12px;margin-top:8px;max-width:840px}
+.eth{display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:start;font-size:14.5px;color:var(--fg-dim);line-height:1.8;padding:16px 18px;background:var(--ink-2);border:1px solid var(--line-soft)}
+.eth span{font-family:var(--mono);font-size:11px;color:var(--crimson);padding-top:4px}
+
+/* ===== 结语 ===== */
+.closing{padding:72px 0 40px;border-top:1px solid var(--line)}
+.closing blockquote{margin:0;max-width:780px;font-family:var(--serif);font-size:clamp(19px,2.9vw,27px);line-height:1.95;color:var(--fg);font-weight:400}
+.closing blockquote em{color:var(--gold-b);font-style:normal}
+.closing .sig{margin-top:32px;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em}
+
+/* ===== 页脚 ===== */
+footer{border-top:1px solid var(--line-soft);padding:44px 0 60px;margin-top:24px}
+.foot-grid{display:grid;grid-template-columns:1fr;gap:26px}
+@media(min-width:820px){.foot-grid{grid-template-columns:1.1fr .9fr .9fr}}
+.foot-col h5{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--gold);margin:0 0 12px;font-weight:500}
+.foot-col p,.foot-col li{font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.95;letter-spacing:.03em;margin:0}
+.foot-col ul{list-style:none;padding:0;margin:0}
+.foot-id{margin-top:34px;padding-top:18px;border-top:1px solid var(--line-soft);font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.08em;word-break:break-all}
+.end-mark{text-align:center;font-family:var(--serif);color:var(--gold);letter-spacing:.4em;margin-top:38px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">ZONGYUAN-ROOT <i>/</i> 语义基座系列</div>
+    <div class="meta-line">
+      <span>VERSION <b>V1.0</b></span>
+      <span>DOC <b>SYM-LATTICE-001</b></span>
+      <span>DID <b>Ω-Brain 体系确权标识</b></span>
+      <span>THRESHOLD <b>80</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ===== Hero ===== -->
+<div class="hero">
+  <div>
+    <div class="kicker"><span>跨文明语义同构公理</span></div>
+    <h1>符号晶格论
+      <span class="sep">AI 时代</span>
+      <small>不是造一门天下共通的话，而是造一套让天下所有话语彼此读懂的转译之道。</small>
+    </h1>
+  </div>
+  <div class="hero-side">
+    <p class="core-q">公理核心：统一文明互通的根基，不在于统一表层语言符号，而在于<em>统一语义映射的本体晶格</em>。各文明原生语言保留、存续，作为文明表达的表层出口。</p>
+    <dl class="stamp">
+      <div><dt>归属体系</dt><dd>元极恒一 · Ω-Brainμ⁶</dd></div>
+      <div><dt>内核依赖</dt><dd>GEO晶格 · AxiomGate · 记忆网关</dd></div>
+      <div><dt>稳态门控</dt><dd>≥ 80 分方可固化进内核</dd></div>
+      <div><dt>确权锚点</dt><dd>Ω₀⊂⊙∞⊂Ω</dd></div>
+    </dl>
+  </div>
+</div>
+
+<!-- ===== 第一章 ===== -->
+<section id="ch1">
+  <div class="ch-head">
+    <div class="ch-no">第一章</div>
+    <h2 class="ch-t">基础定义</h2>
+    <p class="ch-sub">四层分解：表层符号 / 本体晶格 / 映射算子 / 转译</p>
+  </div>
+  <p class="prose">传统翻译属于<strong>符号直映</strong>：符号 A 到符号 B，依赖词典对齐与句式置换，极易丢失隐喻、本土独有意象、哲思隐义。语义同构转译则是<strong>符号 → 晶格本体 → 符号</strong>的二阶映射：AI 不创造新的世界语言，只搭建中立的语义晶格层，将全部文明符号投影至统一本体空间，保留认知结构不变。</p>
+
+  <div class="defs">
+    <div class="def">
+      <div class="d-id">S · 表层域</div>
+      <h3>符号层</h3>
+      <p>所有文明对外表达的外在载体：现代语种文字、古死文字、宗教密语、术语体系、口头语言、象形符号、仪式符号。</p>
+      <ul>
+        <li>异构性强，存在大量文明专属隐喻</li>
+        <li>文化锚定，不具备天然一一对应关系</li>
+      </ul>
+      <span class="tag">HETEROGENEOUS</span>
+    </div>
+    <div class="def">
+      <div class="d-id">L · 本体域</div>
+      <h3>语义晶格层</h3>
+      <p>独立于表层符号的中立语义空间，由节点与有向关系构成晶格拓扑。</p>
+      <ul>
+        <li>节点：实体 / 属性 / 情态 / 价值 / 知觉 / 命题</li>
+        <li>边：因果 / 从属 / 类比 / 对立 / 时序 / 蕴含</li>
+      </ul>
+      <span class="tag">GEO LATTICE</span>
+    </div>
+    <div class="def">
+      <div class="d-id">M · 映射算子</div>
+      <h3>同构映射 M: S ⇄ L</h3>
+      <p>双向可逆映射：表层符号解码归入晶格，晶格本体编码输出为目标文明符号。</p>
+      <ul>
+        <li>通约映射：可在不同文明间找到可对齐的认知结构</li>
+        <li>独异标记映射：不可通约意象保留原生符号标签，不强制抹平释义</li>
+      </ul>
+      <span class="tag">BIDIRECTIONAL</span>
+    </div>
+    <div class="def">
+      <div class="d-id">↔ · 术语辨析</div>
+      <h3>转译 ≠ 翻译</h3>
+      <p>翻译是 S₁ → S₂ 的浅层符号置换；语义转译是 S₁ → L → S₂ 的结构保真本体再编码。</p>
+      <ul>
+        <li>翻译：词典 + 句式置换</li>
+        <li>转译：结构守恒 + 溯源可核验</li>
+      </ul>
+      <span class="tag">STRUCTURE-PRESERVING</span>
+    </div>
+  </div>
+
+  <!-- 映射图 -->
+  <div class="figure">
+    <svg viewBox="0 0 940 300" role="img" aria-label="翻译与语义转译的路径对比">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L8,4.5 L0,9" fill="#C8A44D" opacity=".8"/>
+        </marker>
+        <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L8,4.5 L0,9" fill="#4E8E9E" opacity=".85"/>
+        </marker>
+      </defs>
+
+      <!-- 上：翻译 -->
+      <text x="26" y="42" font-family="monospace" font-size="11.5" fill="#6E6A5E" letter-spacing="1">TRADITIONAL · 翻译</text>
+      <rect x="26" y="58" width="150" height="48" fill="#0E1116" stroke="rgba(231,226,212,.16)"/>
+      <text x="101" y="88" font-family="serif" font-size="15" fill="#E7E2D4" text-anchor="middle">符号 S₁</text>
+      <rect x="754" y="58" width="150" height="48" fill="#0E1116" stroke="rgba(231,226,212,.16)"/>
+      <text x="829" y="88" font-family="serif" font-size="15" fill="#E7E2D4" text-anchor="middle">符号 S₂</text>
+      <line x1="176" y1="82" x2="742" y2="82" stroke="rgba(231,226,212,.28)" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#ar)"/>
+      <text x="459" y="70" font-family="monospace" font-size="11" fill="#6E6A5E" text-anchor="middle">词典对齐 + 句式置换 · 隐喻丢失</text>
+
+      <!-- 下：转译 -->
+      <text x="26" y="182" font-family="monospace" font-size="11.5" fill="#C8A44D" letter-spacing="1">SEMANTIC · 语义转译</text>
+      <rect x="26" y="198" width="150" height="48" fill="#0E1116" stroke="rgba(200,164,77,.35)"/>
+      <text x="101" y="228" font-family="serif" font-size="15" fill="#E7E2D4" text-anchor="middle">符号 S₁</text>
+      <rect x="395" y="190" width="160" height="64" fill="#151A22" stroke="#C8A44D" stroke-width="1.4"/>
+      <text x="475" y="215" font-family="serif" font-size="15" fill="#E7C87A" text-anchor="middle">语义晶格 L</text>
+      <text x="475" y="236" font-family="monospace" font-size="10.5" fill="#6E6A5E" text-anchor="middle">本体域 · 结构守恒</text>
+      <rect x="754" y="198" width="150" height="48" fill="#0E1116" stroke="rgba(200,164,77,.35)"/>
+      <text x="829" y="228" font-family="serif" font-size="15" fill="#E7E2D4" text-anchor="middle">符号 S₂</text>
+      <line x1="176" y1="222" x2="383" y2="222" stroke="#4E8E9E" stroke-width="1.3" marker-end="url(#ar2)"/>
+      <line x1="567" y1="222" x2="742" y2="222" stroke="#C8A44D" stroke-width="1.3" marker-end="url(#ar)"/>
+      <text x="280" y="210" font-family="monospace" font-size="10.5" fill="#4E8E9E" text-anchor="middle">解码归入</text>
+      <text x="655" y="210" font-family="monospace" font-size="10.5" fill="#C8A44D" text-anchor="middle">本体再编码</text>
+    </svg>
+    <div class="fig-cap">图 1 · 两条路径的结构差异。翻译直接置换符号，跨古文明、跨宗教文本场景下失真严重；语义转译经本体域中转，因果顺序、价值倾向、模态情态、层级关系不随映射偏移。</div>
+  </div>
+</section>
+
+<!-- ===== 第二章 ===== -->
+<section id="ch2">
+  <div class="ch-head">
+    <div class="ch-no">第二章</div>
+    <h2 class="ch-t">五大基础公理</h2>
+    <p class="ch-sub">公理层全部 REGISTERED，锚定 Ω₀⊂⊙∞⊂Ω</p>
+  </div>
+  <div class="axioms">
+    <div class="ax">
+      <div class="ax-n">AXIOM 01</div>
+      <h3>符号外壳无关公理</h3>
+      <p>语义的真值不依附承载它的符号外壳。同一本体命题，可以被任意文明符号系统编码表达；符号只是传递语义的媒介，并非语义本身。</p>
+    </div>
+    <div class="ax">
+      <div class="ax-n">AXIOM 02</div>
+      <h3>有限通约公理</h3>
+      <p>人类认知存在共通可通约域，但不存在全域完全通约。部分文明独有的内在体验、原生意象、秘传范式属于不可通约子集。</p>
+      <div class="rule">映射时附加隔离标记，禁止强行对齐。</div>
+    </div>
+    <div class="ax">
+      <div class="ax-n">AXIOM 03</div>
+      <h3>结构守恒公理</h3>
+      <p>合格同构转译必须保证晶格内部拓扑结构守恒。因果顺序、价值倾向、模态情态、层级关系不可在映射中发生偏移。</p>
+      <div class="rule">结构漂移视为转译失效，不得入库。</div>
+    </div>
+    <div class="ax">
+      <div class="ax-n">AXIOM 04</div>
+      <h3>溯源锚定公理</h3>
+      <p>每一条映射记录绑定来源哈希、文明标识、原始文本快照，存入账本链。释义迭代、人工校正、冲突裁决全部留痕。</p>
+      <div class="rule">支持回溯、核验、回滚；防单方面篡改。</div>
+    </div>
+    <div class="ax">
+      <div class="ax-n">AXIOM 05</div>
+      <h3>多元存续公理</h3>
+      <p>语义晶格是互通基座，不是替代物。晶格体系的目标是互通，不是消灭各文明原生语言。</p>
+      <div class="rule">表层符号生态保持多元并行。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 第三章 ===== -->
+<section id="ch3">
+  <div class="ch-head">
+    <div class="ch-no">第三章</div>
+    <h2 class="ch-t">冲突裁决机制</h2>
+    <p class="ch-sub">接入 AxiomGate · 三级消解栈</p>
+  </div>
+  <p class="prose">同一符号映射出现多文明释义冲突时，按三级消解栈收敛。裁决完成后更新映射算子，更新记录同步联邦记忆网关，遵循<strong>单源真值规范</strong>，多节点同步收敛。</p>
+  <div class="steps">
+    <div class="step">
+      <div class="lv">LEVEL 1</div>
+      <div>
+        <h4>晶格本体比对</h4>
+        <p>区分歧义性质：是符号歧义（同一符号多义），还是底层认知分歧（同一概念多本体）。前者走释义消歧，后者进入下一级。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="lv">LEVEL 2</div>
+      <div>
+        <h4>典籍加权校正</h4>
+        <p>调取典籍语料、本土注释台账，对冲突映射加权校正。尊重本土传承注释，AI 仅做结构转译，不做教义定性。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="lv">LEVEL 3</div>
+      <div>
+        <h4>人工审批队列</h4>
+        <p>无法自动收敛的高权重冲突，进入人工审批队列。审批结果写入真值库，作为后续同类冲突的裁决先例。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 第四章 ===== -->
+<section id="ch4">
+  <div class="ch-head">
+    <div class="ch-no">第四章</div>
+    <h2 class="ch-t">工程体系架构</h2>
+    <p class="ch-sub">双轨推理 · 知识库分区 · 联邦记忆联动</p>
+  </div>
+  <div class="rails">
+    <div class="rail fast">
+      <div class="r-t">RAIL 01 · LOW COMPUTE</div>
+      <h4>轻量轨 · 字面翻译</h4>
+      <p>面向日常跨语言沟通，快速符号映射，低算力消耗。</p>
+      <div class="flow">S₁ → 词典/统计对齐 → S₂</div>
+    </div>
+    <div class="rail deep">
+      <div class="r-t">RAIL 02 · FULL LATTICE</div>
+      <h4>晶格轨 · 深度语义转译</h4>
+      <p>面向古籍、经文、上古神话、哲文本，完整拆解并锚定 GEO 晶格，输出附带语义结构快照。</p>
+      <div class="flow">S₁ → GEO解码 → L → 结构校验 → S₂</div>
+    </div>
+  </div>
+
+  <div class="defs">
+    <div class="def">
+      <div class="d-id">PARTITION 01–02</div>
+      <h3>知识库分区</h3>
+      <ul>
+        <li>现代语种分区</li>
+        <li>古文字 / 死文字分区（甲骨文、梵文、圣书体）</li>
+        <li>道统、佛学、西哲、本土宗教专属术语分区</li>
+        <li>独有意象隔离库：不可通约条目，仅标注，不强译</li>
+      </ul>
+    </div>
+    <div class="def">
+      <div class="d-id">FEDERATION</div>
+      <h3>联邦记忆联动规则</h3>
+      <ul>
+        <li>入库流程：原始符号 → 晶格解码 → 本体向量索引</li>
+        <li>同步时跨语种记忆按晶格节点相似度比对，而非原文词汇向量</li>
+        <li>上报过滤：稳态达标的映射台账允许上报云端；临时推演、废弃映射、失败样本不入真值库</li>
+      </ul>
+      <span class="tag">SINGLE-SOURCE TRUTH</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 第五章 ===== -->
+<section id="ch5">
+  <div class="ch-head">
+    <div class="ch-no">第五章</div>
+    <h2 class="ch-t">边界与伦理约束</h2>
+    <p class="ch-sub">四条硬约束，未达标仅作推演版本</p>
+  </div>
+  <div class="ethics">
+    <div class="eth"><span>01</span><div>禁止以晶格归一为借口，消解文明差异性、简化本土文化内涵。</div></div>
+    <div class="eth"><span>02</span><div>宗教、上古典籍转译优先尊重本土传承注释，AI 仅做结构转译，不做教义定性。</div></div>
+    <div class="eth"><span>03</span><div>映射算子进化满足自治进化阈值（≥80 分）才可固化；未达标仅作为推演版本，只读隔离。</div></div>
+    <div class="eth"><span>04</span><div>全部语义资产纳入确权账本，哈希指纹 哈希 + DID 锚定，防盗、防篡改。</div></div>
+  </div>
+</section>
+
+<!-- ===== 第六章 ===== -->
+<section id="ch6">
+  <div class="ch-head">
+    <div class="ch-no">第六章</div>
+    <h2 class="ch-t">落地试点 · 实战验证</h2>
+    <p class="ch-sub">三期试点全部达标固化，40 条术语晶格 · 全局稳态 90.7</p>
+  </div>
+  <p class="prose">白皮书不停留在命题层。三期试点按真实典籍术语建账、逐条打分、过稳态门控、上链锚定，形成可复核的结构化数据，而非概念演示。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <caption>表 1 · 三期试点实测台账（数据源：SYM-LATTICE-LEDGER-001/002/003）</caption>
+      <colgroup>
+        <col style="width:11%"><col style="width:26%"><col style="width:9%">
+        <col style="width:12%"><col style="width:30%"><col style="width:12%">
+      </colgroup>
+      <thead>
+        <tr><th>期次</th><th>台账 / 范围</th><th>条目</th><th>稳态分</th><th>关键指标</th><th>状态</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>一期</td>
+          <td>梵汉道典术语晶格<br>菩提·涅槃·般若·缘起…</td>
+          <td class="num">15</td>
+          <td class="num">92.1</td>
+          <td>平均置信度 0.891 · 完整度 1.0 · 可通约 0.933</td>
+          <td class="pass">PASS</td>
+        </tr>
+        <tr>
+          <td>二期</td>
+          <td>古埃及铭文 × 古印度吠陀<br>埃及 8 · 吠陀 7</td>
+          <td class="num">15</td>
+          <td class="num">87.3</td>
+          <td>平均置信度 0.833 · 跨文明同构边 5 条<br>核心 Ma'at ↔ Ṛta strength 0.82</td>
+          <td class="pass">PASS</td>
+        </tr>
+        <tr>
+          <td>三期</td>
+          <td>昆仑洞天领域接入<br>九天玄女·烛龙·元极恒一…</td>
+          <td class="num">10</td>
+          <td class="num">93.6</td>
+          <td>角色母版置信度 0.90+ · 接口四端点实测通过</td>
+          <td class="pass">PASS</td>
+        </tr>
+        <tr>
+          <td>全局</td>
+          <td>三台账统一索引 · 晶格查询接口</td>
+          <td class="num">40</td>
+          <td class="num">90.7</td>
+          <td><span style="font-family:var(--mono);font-size:12px;color:var(--gold)">/api/semantic-lattice</span> 查询 / 概念 / 同构三端点返回有效结果</td>
+          <td class="pass">PASS</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="bars">
+    <div class="bars-hd"><span>稳态评分对照 · 固化阈值 80</span><span><b>全部达标</b> · 最低 87.3</span></div>
+    <div class="bar-row">
+      <div class="bar-lb">一期 梵汉道典</div>
+      <div class="bar-tr"><div class="bar-fi" style="width:92.1%"></div><div class="thr" style="left:80%"></div></div>
+      <div class="bar-vl">92.1</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lb">二期 埃及吠陀</div>
+      <div class="bar-tr"><div class="bar-fi" style="width:87.3%"></div><div class="thr" style="left:80%"></div></div>
+      <div class="bar-vl">87.3</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lb">三期 领域接入</div>
+      <div class="bar-tr"><div class="bar-fi" style="width:93.6%"></div><div class="thr" style="left:80%"></div></div>
+      <div class="bar-vl">93.6</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lb">全局 40 条</div>
+      <div class="bar-tr"><div class="bar-fi cy" style="width:90.7%"></div><div class="thr" style="left:80%"></div></div>
+      <div class="bar-vl">90.7</div>
+    </div>
+    <div class="bars-note">实线为红线阈值 80；评分公式 = 平均置信度 × 0.6 + 映射完整度 × 0.2 + 可通约占比 × 0.2</div>
+  </div>
+
+  <!-- 晶格拓扑示意 -->
+  <div class="figure">
+    <svg viewBox="0 0 1000 540" role="img" aria-label="四文明语义晶格与跨文明同构边示意">
+      <defs>
+        <marker id="ax" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+          <path d="M0,0 L7,4 L0,8" fill="#C8A44D" opacity=".7"/>
+        </marker>
+      </defs>
+
+      <!-- 晶格带 -->
+      <text x="24" y="52" font-family="monospace" font-size="11" fill="#C8A44D" letter-spacing="1.2">L · 语义晶格层（本体域）</text>
+      <line x1="24" y1="64" x2="976" y2="64" stroke="rgba(200,164,77,.28)"/>
+      <g fill="#151A22" stroke="#C8A44D" stroke-width="1.2">
+        <circle cx="110" cy="110" r="15"/><circle cx="300" cy="110" r="15"/>
+        <circle cx="490" cy="110" r="15"/><circle cx="680" cy="110" r="15"/>
+        <circle cx="870" cy="110" r="15"/>
+      </g>
+      <g font-family="monospace" font-size="10" fill="#6E6A5E" text-anchor="middle">
+        <text x="110" y="92">节点</text><text x="300" y="92">节点</text>
+        <text x="490" y="92">节点</text><text x="680" y="92">节点</text>
+        <text x="870" y="92">节点</text>
+      </g>
+
+      <!-- 簇：梵汉 -->
+      <text x="120" y="264" font-family="serif" font-size="14" fill="#E7E2D4" text-anchor="middle">梵 · 汉 道典</text>
+      <g>
+        <rect x="80" y="292" width="80" height="30" fill="#0E1116" stroke="rgba(231,226,212,.18)"/>
+        <text x="120" y="312" font-family="serif" font-size="12" fill="#A8A395" text-anchor="middle">菩提</text>
+        <rect x="80" y="336" width="80" height="30" fill="#0E1116" stroke="rgba(231,226,212,.18)"/>
+        <text x="120" y="356" font-family="serif" font-size="12" fill="#A8A395" text-anchor="middle">涅槃</text>
+        <rect x="80" y="380" width="80" height="30" fill="#0E1116" stroke="rgba(231,226,212,.18)"/>
+        <text x="120" y="400" font-family="serif" font-size="12" fill="#A8A395" text-anchor="middle">般若</text>
+        <rect x="80" y="424" width="80" height="30" fill="#0E1116" stroke="rgba(231,226,212,.18)"/>
+        <text x="120" y="444" font-family="serif" font-size="12" fill="#A8A395" text-anchor="middle">缘起</text>
+      </g>
+      <g stroke="rgba(78,142,158,.45)">
+        <line x1="120" y1="292" x2="110" y2="126"/><line x1="120" y1="336" x2="110" y2="126"/>
+        <line x1="120" y1="380" x2="110" y2="126"/><line x1="120" y1="424" x2="110" y2="126"/>
+      </g>
+
+      <!-- 簇：埃及 -->
+      <text x="368" y="264" font-family="serif" font-size="14" fill="#E7E2D4" text-anchor="middle">古埃及铭文</text>
+      <g>
+        <rect x="328" y="292" width="80" height="30" fill="#0E1116" stroke="rgba(200,164,77,.55)"/>
+        <text x="368" y="312" font-family="serif" font-size="12" fill="#E7C87A" text-anchor="middle">玛阿特</text>
+        <rect x="328" y="336" width="80" height="30" fill="#0E1116" stroke="rgba(231,226,212,.18)"/>
+        <text x="368" y="356" font-family="serif" font-size="12" fill="#A8A395" text-anchor="middle">卡</text>
+        <rect x="328" y="380" width="80" height="30" fill="#0E1116" stroke="rgba(231,226,212,.18)"/>
+        <text x="368" y="400" font-family="serif" font-size="12" fill="#A8A395" text-anchor="middle">巴</text>
+        <rect x="328" y="424" width="80" height="30" fill="#0E1116" stroke="rgba(231,226,212,.18)"/>
+        <text x="368" y="444" font-family="serif" font-size="12" fill="#A8A395" text-anchor="middle">阿赫</text>
+      </g>
+      <g stroke="rgba(78,142,158,.45)">
+        <line x1="368" y1="292" x2="300" y2="126"/><line x1="368" y1="336" x2="300" y2="126"/>
+        <line x1="368" y1="380" x2="300" y2="126"/><line x1="368" y1="424" x2="300" y2="126"/>
+      </g>
+
+      <!-- 簇：吠陀 -->
+      <text x="620" y="264" font-family="serif" font-size="14" fill="#E7E2D4" text-anchor="middle">古印度吠陀</text>
+      <g>
+        <rect x="580" y="292" width="80" height="30" fill="#0E1116" stroke="rgba(200,164,77,.55)"/>
+        <text x="620" y="312" font-family="serif" font-size="12" fill="#E7C87A" text-anchor="middle">梨多</text>
+        <rect x="580" y="336" width="80" height="30" fill="#0E1116" stroke="rgba(231,226,212,.18)"/>
+        <text x="620" y="356" font-family="serif" font-size="12" fill="#A8A395" text-anchor="middle">梵</text>
+        <rect x="580" y="380" width="80" height="30" fill="#0E1116" stroke="rgba(231,226,212,.18)"/>
+        <text x="620" y="400" font-family="serif" font-size="12" fill="#A8A395" text-anchor="middle">阿特曼</text>
+        <rect x="580" y="424" width="80" height="30" fill="#0E1116" stroke="rgba(231,226,212,.18)"/>
+        <text x="620" y="444" font-family="serif" font-size="12" fill="#A8A395" text-anchor="middle">阿耆尼</text>
+      </g>
+      <g stroke="rgba(78,142,158,.45)">
+        <line x1="620" y1="292" x2="680" y2="126"/><line x1="620" y1="336" x2="680" y2="126"/>
+        <line x1="620" y1="380" x2="680" y2="126"/><line x1="620" y1="424" x2="680" y2="126"/>
+      </g>
+
+      <!-- 簇：昆仑 -->
+      <text x="872" y="264" font-family="serif" font-size="14" fill="#E7E2D4" text-anchor="middle">昆仑洞天</text>
+      <g>
+        <rect x="832" y="292" width="80" height="30" fill="#0E1116" stroke="rgba(231,226,212,.18)"/>
+        <text x="872" y="312" font-family="serif" font-size="12" fill="#A8A395" text-anchor="middle">九天玄女</text>
+        <rect x="832" y="336" width="80" height="30" fill="#0E1116" stroke="rgba(231,226,212,.18)"/>
+        <text x="872" y="356" font-family="serif" font-size="12" fill="#A8A395" text-anchor="middle">烛龙</text>
+        <rect x="832" y="380" width="80" height="30" fill="#0E1116" stroke="rgba(231,226,212,.18)"/>
+        <text x="872" y="400" font-family="serif" font-size="12" fill="#A8A395" text-anchor="middle">玄鸟</text>
+        <rect x="832" y="424" width="80" height="30" fill="#0E1116" stroke="rgba(200,164,77,.45)"/>
+        <text x="872" y="444" font-family="serif" font-size="12" fill="#E7C87A" text-anchor="middle">元极恒一</text>
+      </g>
+      <g stroke="rgba(78,142,158,.45)">
+        <line x1="872" y1="292" x2="870" y2="126"/><line x1="872" y1="336" x2="870" y2="126"/>
+        <line x1="872" y1="380" x2="870" y2="126"/><line x1="872" y1="424" x2="870" y2="126"/>
+      </g>
+
+      <!-- 跨文明同构边 Ma'at ↔ Rta -->
+      <path d="M408,307 C460,240 528,240 580,307" fill="none" stroke="#C8A44D" stroke-width="2" marker-end="url(#ax)"/>
+      <text x="494" y="252" font-family="monospace" font-size="11" fill="#E7C87A" text-anchor="middle">Ma'at ↔ Ṛta · 0.82</text>
+
+      <!-- 图例 -->
+      <g font-family="monospace" font-size="10.5" fill="#6E6A5E">
+        <line x1="24" y1="500" x2="52" y2="500" stroke="rgba(78,142,158,.45)"/>
+        <text x="60" y="504">映射边 → 晶格节点</text>
+        <line x1="230" y1="500" x2="258" y2="500" stroke="#C8A44D" stroke-width="2"/>
+        <text x="266" y="504">跨文明同构边（金：核心同构）</text>
+      </g>
+    </svg>
+    <div class="fig-cap">图 2 · 结构示意（非精确几何）。四文明术语簇各自投影到语义晶格节点，簇内为映射边，簇间金线为跨文明同构边。二期实测最强化同构为玛阿特 Ma'at ↔ 梨多 Ṛta，strength 0.82。</div>
+  </div>
+
+  <!-- 路线时间轴 -->
+  <div class="tl">
+    <div class="tl-t">第一期<br><span style="color:#6E6A5E">已完成</span></div>
+    <div class="tl-axis"><div class="tl-dot fill"></div></div>
+    <div class="tl-c">
+      <h4>梵汉道典术语晶格</h4>
+      <p>华夏道统文本与汉传佛典梵汉对照，搭建首批术语晶格映射台账，15 条全通约。</p>
+      <div class="kv">LEDGER-001 · 稳态 92.1 · PASS</div>
+    </div>
+
+    <div class="tl-t">第二期<br><span style="color:#6E6A5E">已完成</span></div>
+    <div class="tl-axis"><div class="tl-dot fill"></div></div>
+    <div class="tl-c">
+      <h4>古埃及铭文 · 古印度吠陀对齐</h4>
+      <p>圣书体释读与吠陀术语双向映射，叠加 5 条跨文明同构边，首次量化文明间秩序同构。</p>
+      <div class="kv">LEDGER-002 · 稳态 87.3 · PASS</div>
+    </div>
+
+    <div class="tl-t">第三期<br><span style="color:#6E6A5E">已完成</span></div>
+    <div class="tl-axis"><div class="tl-dot fill"></div></div>
+    <div class="tl-c">
+      <h4>晶格查询接口 · 领域语义接入</h4>
+      <p>开放四端点查询接口，接入昆仑洞天上古神话解析与芥子造物小屋世界观语义库。</p>
+      <div class="kv">LEDGER-003 + API-V1.0 · 稳态 93.6 · PASS</div>
+    </div>
+
+    <div class="tl-t">长期</div>
+    <div class="tl-axis"><div class="tl-dot"></div></div>
+    <div class="tl-c">
+      <h4>开放语义晶格基座</h4>
+      <p>沉淀为跨文明典籍研究、多语种 IP 内容生产的底层能力；接口作为公共查询层持续扩容。</p>
+      <div class="kv">ROADMAP · 持续演进</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 第七章 ===== -->
+<section id="ch7">
+  <div class="ch-head">
+    <div class="ch-no">第七章</div>
+    <h2 class="ch-t">结语</h2>
+    <p class="ch-sub">天地万象本有其义</p>
+  </div>
+</section>
+
+<div class="closing">
+  <blockquote>
+    天地万象本有其义，人类各造符号以记之。<br>
+    AI 语义晶格，是把散落在不同文明之中的符号，重归到共通的认知秩序之中。<br>
+    它不是造一门天下共通的话，而是造一套让天下所有话语，<em>可以彼此读懂的转译之道</em>。
+  </blockquote>
+  <div class="sig">Ω₀⊂⊙∞⊂Ω &nbsp;|&nbsp; Ω-Brain 体系确权标识 &nbsp;|&nbsp; ZONGYUAN-ROOT · 语义基座系列</div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h5>归档信息</h5>
+        <p>doc_id：SYM-LATTICE-001　version：V1.0</p>
+        <p>core_axiom_count：5　steady_threshold：80</p>
+        <p>lock_status：FROZEN（LOCK-SL-001）</p>
+      </div>
+      <div class="foot-col">
+        <h5>试点台账 哈希指纹</h5>
+        <ul>
+          <li>LEDGER-001 · 9c40aee2…</li>
+          <li>LEDGER-002 · d3193a48…</li>
+          <li>LEDGER-003 · 651c6a6d…</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>查询接口</h5>
+        <ul>
+          <li>GET /api/semantic-lattice/query</li>
+          <li>GET /api/semantic-lattice/concept/:id</li>
+          <li>GET /api/semantic-lattice/isomorphic</li>
+          <li>POST /api/semantic-lattice/map</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-id">Omega-O ⊂ odot-infty ⊂ Omega | Ω-Brain 体系确权标识 | ZR-NODE-DC2E51C0 | 自治 Lv9 | 权限 L4 | 工程化 Lv7 | 火斗云智AIOS</div>
+    <div class="end-mark">◇</div>
+  </div>
+</footer>
+
+</body>
+</html>

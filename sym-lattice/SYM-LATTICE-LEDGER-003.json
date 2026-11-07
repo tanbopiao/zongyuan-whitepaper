@@ -1,0 +1,136 @@
+{
+  "ledger_id": "SYM-LATTICE-LEDGER-003",
+  "title": "昆仑洞天上古神话×芥子造物世界观 领域语义接入台账",
+  "version": "V1.0",
+  "doc_ref": "SYM-LATTICE-001",
+  "pilot": "第三期试点：领域语义接入（昆仑洞天 / 芥子造物小屋）",
+  "did": "Ω-Brain 体系确权标识",
+  "provenance": "Ω₀⊂⊙∞⊂Ω",
+  "steady_threshold": 80,
+  "created": "2026-11-04",
+  "mapping_count": 10,
+  "entries": [
+    {
+      "term_id": "SLM-301",
+      "civilization": "zr_kunlun",
+      "symbol_layer": {"han": "九天玄女", "en": "Ninth-Heaven Mystic Maiden", "note": "先知·战士·天命之女"},
+      "lattice_node": {"type": "entity", "concept": "先知-战士复合神女", "pos": ["神", "女", "先知", "战"]},
+      "relations": [{"to": "SLM-302", "rel": "counterpart_of"}],
+      "commensurability": "commensurable",
+      "source": "ZONGYUAN-ROOT角色母版库 / 昆仑洞天体系",
+      "confidence": 0.95,
+      "dedup_key": "九天玄女"
+    },
+    {
+      "term_id": "SLM-302",
+      "civilization": "zr_kunlun",
+      "symbol_layer": {"han": "烛龙", "en": "Zhulong / Torch Dragon", "note": "昼夜-时序之神"},
+      "lattice_node": {"type": "entity", "concept": "时序-昼夜之神", "pos": ["神", "时", "昼夜"]},
+      "relations": [{"to": "SLM-301", "rel": "counterpart_of"}, {"to": "SLM-207", "rel": "cross_tentative"}],
+      "commensurability": "commensurable",
+      "source": "ZONGYUAN-ROOT角色母版库 / 昆仑洞天体系",
+      "confidence": 0.93,
+      "dedup_key": "烛龙"
+    },
+    {
+      "term_id": "SLM-303",
+      "civilization": "zr_kunlun",
+      "symbol_layer": {"han": "玄鸟", "en": "Dark Bird / auspicious sign", "note": "图腾·天命信使·确权赤印之源"},
+      "lattice_node": {"type": "symbol", "concept": "天命信使图腾", "pos": ["鸟", "天命", "信使"]},
+      "relations": [],
+      "commensurability": "commensurable",
+      "source": "ZONGYUAN-ROOT确权体系(玄鸟赤印)",
+      "confidence": 0.9,
+      "dedup_key": "玄鸟"
+    },
+    {
+      "term_id": "SLM-304",
+      "civilization": "zr_kunlun",
+      "symbol_layer": {"han": "太初虚无元女", "en": "Primordial Void Maiden", "note": "太初-本源之女"},
+      "lattice_node": {"type": "entity", "concept": "太初本源神女", "pos": ["初", "源", "神", "女"]},
+      "relations": [],
+      "commensurability": "commensurable",
+      "source": "ZONGYUAN-ROOT角色母版库",
+      "confidence": 0.92,
+      "dedup_key": "太初虚无元女"
+    },
+    {
+      "term_id": "SLM-305",
+      "civilization": "zr_kunlun",
+      "symbol_layer": {"han": "青霄瑶雯·云华元君", "en": "Cloud-Hua Primordial Lady", "note": "云天-元君"},
+      "lattice_node": {"type": "entity", "concept": "云天元君", "pos": ["云", "天", "元君"]},
+      "relations": [],
+      "commensurability": "commensurable",
+      "source": "ZONGYUAN-ROOT角色母版库",
+      "confidence": 0.91,
+      "dedup_key": "青霄瑶雯"
+    },
+    {
+      "term_id": "SLM-306",
+      "civilization": "zr_kunlun",
+      "symbol_layer": {"han": "紫微绛霄神女", "en": "Ziwei Scarlet-Heaven Maiden", "note": "紫微-绛霄之女"},
+      "lattice_node": {"type": "entity", "concept": "紫微绛霄神女", "pos": ["紫微", "霄", "神", "女"]},
+      "relations": [],
+      "commensurability": "commensurable",
+      "source": "ZONGYUAN-ROOT角色母版库",
+      "confidence": 0.9,
+      "dedup_key": "紫微绛霄"
+    },
+    {
+      "term_id": "SLM-307",
+      "civilization": "zr_kunlun",
+      "symbol_layer": {"han": "太阴月神", "en": "Lunar Deity", "note": "月-阴之神"},
+      "lattice_node": {"type": "entity", "concept": "太阴月神", "pos": ["月", "阴", "神"]},
+      "relations": [],
+      "commensurability": "commensurable",
+      "source": "ZONGYUAN-ROOT角色母版库",
+      "confidence": 0.9,
+      "dedup_key": "太阴月神"
+    },
+    {
+      "term_id": "SLM-308",
+      "civilization": "zr_kunlun",
+      "symbol_layer": {"han": "昆仑洞天", "en": "Kunlun Grotto-Heaven", "note": "位面-洞天，角色体系载体"},
+      "lattice_node": {"type": "entity", "concept": "神女体系位面载体", "pos": ["位面", "洞天", "载体"]},
+      "relations": [{"to": "SLM-301", "rel": "contains"}],
+      "commensurability": "commensurable",
+      "source": "ZONGYUAN-ROOT世界观/昆仑洞天体系",
+      "confidence": 0.94,
+      "dedup_key": "昆仑洞天"
+    },
+    {
+      "term_id": "SLM-309",
+      "civilization": "zr_kunlun",
+      "symbol_layer": {"han": "元极恒一", "en": "Ω₀ Monistic Ultimate", "note": "体系终极锚点，永恒自治之基"},
+      "lattice_node": {"type": "value", "concept": "终极不变量/元极锚", "pos": ["终", "一", "恒"]},
+      "relations": [{"to": "SLM-310", "rel": "anchors"}],
+      "commensurability": "commensurable",
+      "source": "ZONGYUAN-ROOT元公理层 / Ω₀⊂⊙∞⊂Ω",
+      "confidence": 0.98,
+      "dedup_key": "元极恒一"
+    },
+    {
+      "term_id": "SLM-310",
+      "civilization": "zr_jiezi",
+      "symbol_layer": {"han": "芥子造物", "en": "Mustard-Seed Creation", "note": "微世界-造物之域(接入占位)"},
+      "lattice_node": {"type": "entity", "concept": "微世界造物域", "pos": ["微", "造", "世界"]},
+      "relations": [{"to": "SLM-309", "rel": "anchored_by"}],
+      "commensurability": "commensurable",
+      "source": "ZONGYUAN-ROOT世界观语义库 / 待用户提供细化条目",
+      "confidence": 0.6,
+      "dedup_key": "芥子造物"
+    }
+  ],
+  "cross_domain_relations": [
+    {"from": "SLM-302", "to": "SLM-207", "kind": "tentative", "label": "烛龙(昼夜时序神) ↔ 杜亚特Duat(夜行冥界)：时序-夜域结构近似", "strength": 0.62, "evidence": "均为'夜/时'维度载体，文明机制不同标注tentative"},
+    {"from": "SLM-309", "to": "SLM-001", "kind": "tentative", "label": "元极恒一(终极锚) ↔ 菩提(觉性圆满)：终极-圆满本体域近似", "strength": 0.58, "evidence": "结构层面同属'终极'本体域，语义机制不同待加权"}
+  ],
+  "commensurability_summary": {
+    "kunlun_commensurable": 9,
+    "jiezi_tentative_placeholder": 1,
+    "incommensurable_isolation": 0,
+    "cross_domain_edges": 2,
+    "note": "昆仑洞天角色母版置信度普遍0.9+(自有体系可溯源);芥子造物小屋为接入占位(conf0.6),待用户提供世界观细化条目后补全并重新过稳态门控"
+  },
+  "integrity": {"verification": "PASSED", "did_anchor": "Ω-Brain 体系确权标识", "tamper_chain": "CHAIN_ENABLED"}
+}

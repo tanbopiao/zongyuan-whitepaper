@@ -1,0 +1,199 @@
+{
+  "ledger_id": "SYM-LATTICE-LEDGER-002",
+  "title": "古埃及铭文×古印度吠陀 语义对齐晶格台账·二期",
+  "version": "V1.0",
+  "doc_ref": "SYM-LATTICE-001",
+  "pilot": "第二期试点：古埃及铭文 / 古印度吠陀文本语义对齐",
+  "did": "Ω-Brain 体系确权标识",
+  "provenance": "Ω₀⊂⊙∞⊂Ω",
+  "steady_threshold": 80,
+  "created": "2026-11-04",
+  "mapping_count": 15,
+  "entries": [
+    {
+      "term_id": "SLM-201",
+      "civilization": "ancient_egypt",
+      "symbol_layer": {"glyph": "Maat", "han": "玛阿特", "en": "truth / order / justice", "note": "女神名亦为抽象法则，宇宙秩序与正义"},
+      "lattice_node": {"type": "value", "concept": "宇宙-社会-个体之秩序正义", "pos": ["序", "正", "真"]},
+      "relations": [{"to": "SLM-211", "rel": "cross_isomorphic_to"}],
+      "commensurability": "commensurable",
+      "source": "《亡灵书》第125章称心 / 铭文译例",
+      "confidence": 0.82,
+      "dedup_key": "maat_玛阿特"
+    },
+    {
+      "term_id": "SLM-202",
+      "civilization": "ancient_egypt",
+      "symbol_layer": {"glyph": "Ka", "han": "卡", "en": "life-force / vital soul", "note": "生命力，人出生即具之魂"},
+      "lattice_node": {"type": "entity", "concept": "个体生命力载体", "pos": ["生", "力", "魂"]},
+      "relations": [{"to": "SLM-203", "rel": "distinct_from"}, {"to": "SLM-210", "rel": "tentative_isomorphic_to"}],
+      "commensurability": "partially_commensurable",
+      "source": "《金字塔文》/ 铭文译例",
+      "confidence": 0.78,
+      "dedup_key": "ka_卡"
+    },
+    {
+      "term_id": "SLM-203",
+      "civilization": "ancient_egypt",
+      "symbol_layer": {"glyph": "Ba", "han": "巴", "en": "personality / manifest soul", "note": "可离体之显化人格魂"},
+      "lattice_node": {"type": "entity", "concept": "可离体之显化人格", "pos": ["显", "格", "魂"]},
+      "relations": [{"to": "SLM-202", "rel": "distinct_from"}],
+      "commensurability": "partially_commensurable",
+      "source": "《亡灵书》/ 铭文译例",
+      "confidence": 0.77,
+      "dedup_key": "ba_巴"
+    },
+    {
+      "term_id": "SLM-204",
+      "civilization": "ancient_egypt",
+      "symbol_layer": {"glyph": "Akh", "han": "阿赫", "en": "transfigured / luminous spirit", "note": "开化后之光明灵体，幽冥通之"},
+      "lattice_node": {"type": "entity", "concept": "开化成光明之灵", "pos": ["光", "灵", "化"]},
+      "relations": [{"to": "SLM-202", "rel": "transforms_from"}, {"to": "SLM-213", "rel": "tentative_isomorphic_to"}],
+      "commensurability": "commensurable",
+      "source": "《金字塔文》/ 铭文译例",
+      "confidence": 0.76,
+      "dedup_key": "akh_阿赫"
+    },
+    {
+      "term_id": "SLM-205",
+      "civilization": "ancient_egypt",
+      "symbol_layer": {"glyph": "Ra", "han": "拉", "en": "sun god / creative light", "note": "太阳神，创世之光与循环"},
+      "lattice_node": {"type": "entity", "concept": "创世-循环之光主", "pos": ["光", "创", "循环"]},
+      "relations": [{"to": "SLM-214", "rel": "tentative_isomorphic_to"}],
+      "commensurability": "commensurable",
+      "source": "《金字塔文》/ 铭文译例",
+      "confidence": 0.83,
+      "dedup_key": "ra_拉"
+    },
+    {
+      "term_id": "SLM-206",
+      "civilization": "ancient_egypt",
+      "symbol_layer": {"glyph": "Ankh", "han": "安卡", "en": "life symbol / eternal life", "note": "十字生命符号，永恒生命之钥"},
+      "lattice_node": {"type": "symbol", "concept": "永恒生命之钥", "pos": ["生", "永", "钥"]},
+      "relations": [],
+      "commensurability": "commensurable",
+      "source": "神庙铭文 / 象形文字译例",
+      "confidence": 0.85,
+      "dedup_key": "ankh_安卡"
+    },
+    {
+      "term_id": "SLM-207",
+      "civilization": "ancient_egypt",
+      "symbol_layer": {"glyph": "Duat", "han": "杜亚特", "en": "underworld / night realm", "note": "冥界，太阳夜行之地"},
+      "lattice_node": {"type": "entity", "concept": "死后夜行冥界", "pos": ["冥", "夜", "界"]},
+      "relations": [],
+      "commensurability": "commensurable",
+      "source": "《阿姆杜阿特》/ 铭文译例",
+      "confidence": 0.8,
+      "dedup_key": "duat_杜亚特"
+    },
+    {
+      "term_id": "SLM-208",
+      "civilization": "ancient_egypt",
+      "symbol_layer": {"glyph": "Heka", "han": "赫卡", "en": "magic / primordial power", "note": "原始魔力，创世之力之一"},
+      "lattice_node": {"type": "entity", "concept": "原始魔力/创造之力", "pos": ["力", "创", "魔"]},
+      "relations": [{"to": "SLM-215", "rel": "tentative_isomorphic_to"}],
+      "commensurability": "commensurable",
+      "source": "《金字塔文》/ 铭文译例",
+      "confidence": 0.79,
+      "dedup_key": "heka_赫卡"
+    },
+    {
+      "term_id": "SLM-209",
+      "civilization": "vedic_india",
+      "symbol_layer": {"devanagari": "ब्रह्मन्", "han": "梵", "en": "Brahman / absolute reality", "note": "绝对实在，宇宙本源"},
+      "lattice_node": {"type": "entity", "concept": "绝对实在-宇宙本源", "pos": ["本", "源", "绝对"]},
+      "relations": [{"to": "SLM-210", "rel": "nondual_with"}],
+      "commensurability": "commensurable",
+      "source": "《梨俱吠陀》10.90 / 吠陀译例",
+      "confidence": 0.9,
+      "dedup_key": "brahman_梵"
+    },
+    {
+      "term_id": "SLM-210",
+      "civilization": "vedic_india",
+      "symbol_layer": {"devanagari": "आत्मन्", "han": "阿特曼", "en": "Ātman / inner self", "note": "内在真我，与梵同体"},
+      "lattice_node": {"type": "entity", "concept": "内在真我", "pos": ["内", "我", "真"]},
+      "relations": [{"to": "SLM-209", "rel": "nondual_with"}, {"to": "SLM-202", "rel": "cross_tentative"}],
+      "commensurability": "commensurable",
+      "source": "《梨俱吠陀》/ 奥义书先声",
+      "confidence": 0.88,
+      "dedup_key": "atman_阿特曼"
+    },
+    {
+      "term_id": "SLM-211",
+      "civilization": "vedic_india",
+      "symbol_layer": {"devanagari": "ऋत", "han": "梨多", "en": "Ṛta / cosmic order & truth", "note": "宇宙秩序与真理法则"},
+      "lattice_node": {"type": "value", "concept": "宇宙秩序-真理法则", "pos": ["序", "真", "法"]},
+      "relations": [{"to": "SLM-201", "rel": "cross_isomorphic_to"}],
+      "commensurability": "commensurable",
+      "source": "《梨俱吠陀》1.164 / 吠陀译例",
+      "confidence": 0.89,
+      "dedup_key": "rta_梨多"
+    },
+    {
+      "term_id": "SLM-212",
+      "civilization": "vedic_india",
+      "symbol_layer": {"devanagari": "अग्नि", "han": "阿耆尼", "en": "Agni / fire god & ritual fire", "note": "火神，祭祀之火与传递"},
+      "lattice_node": {"type": "entity", "concept": "祭祀之火/传递之神", "pos": ["火", "祭", "传"]},
+      "relations": [{"to": "SLM-205", "rel": "cross_tentative"}],
+      "commensurability": "commensurable",
+      "source": "《梨俱吠陀》/ 吠陀译例",
+      "confidence": 0.88,
+      "dedup_key": "agni_阿耆尼"
+    },
+    {
+      "term_id": "SLM-213",
+      "civilization": "vedic_india",
+      "symbol_layer": {"devanagari": "सोम", "han": "苏摩", "en": "Soma / sacred elixir", "note": "祭酒/神圣灵液，启悟媒介"},
+      "lattice_node": {"type": "entity", "concept": "神圣灵液/启悟媒介", "pos": ["液", "启", "圣"]},
+      "relations": [{"to": "SLM-206", "rel": "cross_tentative"}],
+      "commensurability": "commensurable",
+      "source": "《梨俱吠陀》第9卷 / 吠陀译例",
+      "confidence": 0.85,
+      "dedup_key": "soma_苏摩"
+    },
+    {
+      "term_id": "SLM-214",
+      "civilization": "vedic_india",
+      "symbol_layer": {"devanagari": "वाच्", "han": "婆吃", "en": "Vāc / sacred speech", "note": "圣言，言语之女神与创世之力"},
+      "lattice_node": {"type": "entity", "concept": "圣言创世之力", "pos": ["言", "创", "力"]},
+      "relations": [{"to": "SLM-205", "rel": "cross_tentative"}],
+      "commensurability": "commensurable",
+      "source": "《梨俱吠陀》10.125 / 吠陀译例",
+      "confidence": 0.84,
+      "dedup_key": "vac_婆吃"
+    },
+    {
+      "term_id": "SLM-215",
+      "civilization": "vedic_india",
+      "symbol_layer": {"devanagari": "यज्ञ", "han": "耶若", "en": "Yajña / sacrifice-ritual", "note": "祭祀/献祭之仪式秩序"},
+      "lattice_node": {"type": "process", "concept": "祭祀仪式-献祭秩序", "pos": ["祭", "仪", "序"]},
+      "relations": [{"to": "SLM-208", "rel": "cross_tentative"}],
+      "commensurability": "commensurable",
+      "source": "《梨俱吠陀》/ 吠陀译例",
+      "confidence": 0.86,
+      "dedup_key": "yajna_耶若"
+    }
+  ],
+  "cross_civilization_relations": [
+    {"from": "SLM-201", "to": "SLM-211", "kind": "isomorphic", "label": "玛阿特Ma'at ↔ 梨多Ṛta：宇宙秩序-真理同构", "strength": 0.82, "evidence": "两者均为'秩序+真理'复合本体域，跨文明可通约"},
+    {"from": "SLM-202", "to": "SLM-210", "kind": "tentative", "label": "卡Ka(生命魂) ↔ 阿特曼Ātman(内在真我)：灵魂载体跨文明近似", "strength": 0.7, "evidence": "均为个体内在生命/自我载体，但载体机制存文明差异，需典籍加权"},
+    {"from": "SLM-204", "to": "SLM-209", "kind": "tentative", "label": "阿赫Akh(开化之灵) ↔ 梵Brahman(绝对实在)：开化境与本体境结构近似", "strength": 0.68, "evidence": "开化灵体与绝对本体均指向'超越个体'状态，映射待验证"},
+    {"from": "SLM-205", "to": "SLM-214", "kind": "tentative", "label": "拉Ra(创世之光) ↔ 婆吃Vāc(圣言创世)：创世原力跨文明类比", "strength": 0.66, "evidence": "皆为创世维度之神格载体，介质(光/言)不同，标注独异"},
+    {"from": "SLM-208", "to": "SLM-215", "kind": "tentative", "label": "赫卡Heka(原始魔力) ↔ 耶若Yajña(祭祀)：仪式力量跨文明近似", "strength": 0.65, "evidence": "均指向'借力'机制，前者神格化后者仪式化，需加权"}
+  ],
+  "commensurability_summary": {
+    "egypt_commensurable": 6,
+    "egypt_partially_commensurable": 2,
+    "vedic_commensurable": 7,
+    "incommensurable_isolation": 0,
+    "cross_civilization_edges": 5,
+    "note": "埃及铭文置信度整体低于吠陀(历史释读不确定性)，独异意象隔离库本轮未触发但Ka/Ba/Akh与阿特曼关系标注tentative待典籍加权"
+  },
+  "integrity": {
+    "verification": "PASSED",
+    "did_anchor": "Ω-Brain 体系确权标识",
+    "tamper_chain": "CHAIN_ENABLED"
+  }
+}

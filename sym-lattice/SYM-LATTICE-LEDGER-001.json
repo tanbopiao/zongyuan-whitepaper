@@ -1,0 +1,175 @@
+{
+  "ledger_id": "SYM-LATTICE-LEDGER-001",
+  "title": "梵汉道典术语晶格映射台账·首批",
+  "version": "V1.0",
+  "doc_ref": "SYM-LATTICE-001",
+  "pilot": "第一期试点：华夏道统文本 / 汉传佛典梵汉对照",
+  "did": "Ω-Brain 体系确权标识",
+  "provenance": "Ω₀⊂⊙∞⊂Ω",
+  "steady_threshold": 80,
+  "created": "2026-11-04",
+  "mapping_count": 15,
+  "entries": [
+    {
+      "term_id": "SLM-001",
+      "symbol_layer": {"sanskrit": "bodhi", "han": "菩提", "en": "awakening / enlightenment", "note": "音译词，非意译，承载觉悟义"},
+      "lattice_node": {"type": "value", "concept": "觉性圆满", "pos": ["觉", "悟", "圆满"]},
+      "relations": [{"to": "SLM-002", "rel": "result_of"}, {"to": "SLM-012", "rel": "constitutes"}],
+      "commensurability": "commensurable",
+      "source": "《大智度论》卷四十 / 玄奘译典惯例",
+      "confidence": 0.92,
+      "dedup_key": "bodhi_菩提"
+    },
+    {
+      "term_id": "SLM-002",
+      "symbol_layer": {"sanskrit": "nirvāṇa", "han": "涅槃", "en": "nirvana / liberation from samsara", "note": "音译，含寂灭、圆寂义"},
+      "lattice_node": {"type": "state", "concept": "烦恼永尽之究竟解脱", "pos": ["寂", "灭", "究竟"]},
+      "relations": [{"to": "SLM-001", "rel": "goal_of"}],
+      "commensurability": "commensurable",
+      "source": "《大般涅槃经》/ 罗什译例",
+      "confidence": 0.93,
+      "dedup_key": "nirvana_涅槃"
+    },
+    {
+      "term_id": "SLM-003",
+      "symbol_layer": {"sanskrit": "dharma", "han": "法", "en": "dharma / doctrine / phenomena", "note": "多义核心词：教法/正法/诸法"},
+      "lattice_node": {"type": "entity", "concept": "教法-现象双义", "pos": ["教", "法", "相"]},
+      "relations": [{"to": "SLM-006", "rel": "embodied_by"}],
+      "commensurability": "partially_commensurable",
+      "source": "《俱舍论》卷一 / 义净译例",
+      "confidence": 0.85,
+      "dedup_key": "dharma_法"
+    },
+    {
+      "term_id": "SLM-004",
+      "symbol_layer": {"sanskrit": "karma", "han": "业", "en": "karma / action & consequence", "note": "因果律载体，身口意三业"},
+      "lattice_node": {"type": "entity", "concept": "因果行为及其果报", "pos": ["行", "果", "因"]},
+      "relations": [{"to": "SLM-010", "rel": "causal_to"}],
+      "commensurability": "commensurable",
+      "source": "《成唯识论》/ 玄奘译例",
+      "confidence": 0.91,
+      "dedup_key": "karma_业"
+    },
+    {
+      "term_id": "SLM-005",
+      "symbol_layer": {"sanskrit": "śūnyatā", "han": "空 / 空性", "en": "emptiness", "note": "中观核心，非虚空义，指自性空"},
+      "lattice_node": {"type": "proposition", "concept": "诸法无自性", "pos": ["无", "自性", "空"]},
+      "relations": [{"to": "SLM-006", "rel": "characterizes"}],
+      "commensurability": "commensurable",
+      "source": "《中论》观四谛品 / 罗什译例",
+      "confidence": 0.88,
+      "dedup_key": "sunyata_空"
+    },
+    {
+      "term_id": "SLM-006",
+      "symbol_layer": {"sanskrit": "prajñā", "han": "般若", "en": "wisdom / prajna", "note": "音译，超越世智的智慧"},
+      "lattice_node": {"type": "value", "concept": "彻证真理之慧", "pos": ["慧", "证", "理"]},
+      "relations": [{"to": "SLM-005", "rel": "sees"}, {"to": "SLM-007", "rel": "paired_with"}],
+      "commensurability": "commensurable",
+      "source": "《心经》/ 玄奘译例",
+      "confidence": 0.9,
+      "dedup_key": "prajna_般若"
+    },
+    {
+      "term_id": "SLM-007",
+      "symbol_layer": {"sanskrit": "dhyāna", "han": "禅定", "en": "meditation / concentration", "note": "禅那音译，修止观之境"},
+      "lattice_node": {"type": "state", "concept": "心一境性之定", "pos": ["定", "止", "观"]},
+      "relations": [{"to": "SLM-006", "rel": "paired_with"}],
+      "commensurability": "commensurable",
+      "source": "《瑜伽师地论》/ 玄奘译例",
+      "confidence": 0.9,
+      "dedup_key": "dhyana_禅定"
+    },
+    {
+      "term_id": "SLM-008",
+      "symbol_layer": {"sanskrit": "pratītyasamutpāda", "han": "缘起", "en": "dependent origination", "note": "十二因缘法，因果相续"},
+      "lattice_node": {"type": "proposition", "concept": "依他而起之因果相续", "pos": ["因", "缘", "起"]},
+      "relations": [{"to": "SLM-004", "rel": "foundation_of"}],
+      "commensurability": "commensurable",
+      "source": "《杂阿含经》卷十二 / 译例",
+      "confidence": 0.87,
+      "dedup_key": "pratityasamutpada_缘起"
+    },
+    {
+      "term_id": "SLM-009",
+      "symbol_layer": {"sanskrit": "anātman", "han": "无我", "en": "no-self / non-self", "note": "人无我、法无我"},
+      "lattice_node": {"type": "proposition", "concept": "诸法无实常我", "pos": ["无", "我", "常"]},
+      "relations": [{"to": "SLM-005", "rel": "implied_by"}],
+      "commensurability": "commensurable",
+      "source": "《阿含经》/ 译例",
+      "confidence": 0.86,
+      "dedup_key": "anatman_无我"
+    },
+    {
+      "term_id": "SLM-010",
+      "symbol_layer": {"sanskrit": "duḥkha", "han": "苦", "en": "suffering / unsatisfactoriness", "note": "四圣谛之首，广义指不圆满"},
+      "lattice_node": {"type": "state", "concept": "轮回不圆满性", "pos": ["苦", "不", "圆满"]},
+      "relations": [{"to": "SLM-002", "rel": "negated_by"}],
+      "commensurability": "commensurable",
+      "source": "《大念处经》/ 译例",
+      "confidence": 0.9,
+      "dedup_key": "dukkha_苦"
+    },
+    {
+      "term_id": "SLM-011",
+      "symbol_layer": {"sanskrit": "śīla", "han": "戒", "en": "precepts / moral discipline", "note": "戒定慧三学之基"},
+      "lattice_node": {"type": "value", "concept": "身语意之戒护", "pos": ["戒", "护", "行"]},
+      "relations": [{"to": "SLM-007", "rel": "foundation_of"}],
+      "commensurability": "commensurable",
+      "source": "《四分律》/ 译例",
+      "confidence": 0.88,
+      "dedup_key": "sila_戒"
+    },
+    {
+      "term_id": "SLM-012",
+      "symbol_layer": {"sanskrit": "triratna", "han": "三宝", "en": "three jewels (佛/法/僧)", "note": "归依对象，佛-法-僧三位一体"},
+      "lattice_node": {"type": "entity", "concept": "佛法僧归依三支", "pos": ["佛", "法", "僧"]},
+      "relations": [{"to": "SLM-003", "rel": "contains"}, {"to": "SLM-013", "rel": "contains"}],
+      "commensurability": "commensurable",
+      "source": "《别译杂阿含经》/ 译例",
+      "confidence": 0.89,
+      "dedup_key": "triratna_三宝"
+    },
+    {
+      "term_id": "SLM-013",
+      "symbol_layer": {"sanskrit": "tathāgatā", "han": "如来", "en": "thus-gone-one / tathagata", "note": "佛十号之一"},
+      "lattice_node": {"type": "entity", "concept": "证真如而来之觉者", "pos": ["觉", "者", "如"]},
+      "relations": [{"to": "SLM-012", "rel": "member_of"}],
+      "commensurability": "commensurable",
+      "source": "《金刚经》/ 罗什译例",
+      "confidence": 0.9,
+      "dedup_key": "tathagata_如来"
+    },
+    {
+      "term_id": "SLM-014",
+      "symbol_layer": {"sanskrit": "vimukti", "han": "解脱", "en": "liberation", "note": "离系、自在义"},
+      "lattice_node": {"type": "state", "concept": "离烦恼系缚之自在", "pos": ["离", "缚", "自在"]},
+      "relations": [{"to": "SLM-002", "rel": "synonymous_with"}],
+      "commensurability": "commensurable",
+      "source": "《法华经》/ 罗什译例",
+      "confidence": 0.88,
+      "dedup_key": "vimukti_解脱"
+    },
+    {
+      "term_id": "SLM-015",
+      "symbol_layer": {"sanskrit": "bodhisattva", "han": "菩萨", "en": "bodhisattva", "note": "觉有情，发菩提心之行者"},
+      "lattice_node": {"type": "entity", "concept": "以觉利他之行者", "pos": ["觉", "有情", "行"]},
+      "relations": [{"to": "SLM-001", "rel": "pursues"}],
+      "commensurability": "commensurable",
+      "source": "《华严经》/ 译例",
+      "confidence": 0.9,
+      "dedup_key": "bodhisattva_菩萨"
+    }
+  ],
+  "commensurability_summary": {
+    "commensurable": 14,
+    "partially_commensurable": 1,
+    "incommensurable_isolation": 0,
+    "note": "首期全部条目均在可通约域，独异意象隔离库暂未触发"
+  },
+  "integrity": {
+    "verification": "PASSED",
+    "did_anchor": "Ω-Brain 体系确权标识",
+    "tamper_chain": "CHAIN_ENABLED"
+  }
+}

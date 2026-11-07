@@ -1,0 +1,44 @@
+{
+  "api": "semantic-lattice-query",
+  "version": "V1.0",
+  "doc_ref": "SYM-LATTICE-001",
+  "pilot": "第三期试点：开放晶格查询接口 / 领域语义接入",
+  "base_path": "/api/semantic-lattice",
+  "did": "Ω-Brain 体系确权标识",
+  "provenance": "Ω₀⊂⊙∞⊂Ω",
+  "auth": {"header": "上报鉴权头", "scheme": "（凭据由部署方注入，不随文档分发）*"},
+  "steady_gate": {"min_score": 80, "rule": "映射条目达标方可固化，未达标只读隔离"},
+  "rate_limit": {"default": "60 req/min", "internal": "600 req/min"},
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/query",
+      "params": {"term": "string 必填", "lang": "sanskrit|han|en|glyph|devanagari|zr(可选)", "civilization": "可选过滤"},
+      "returns": {"nodes": "匹配晶格节点", "relations": "关联关系", "isomorphic": "跨文明同构边", "commensurability": "可通约性"},
+      "example": "/query?term=maat"
+    },
+    {
+      "method": "GET",
+      "path": "/concept/:term_id",
+      "params": {"term_id": "如 SLM-201"},
+      "returns": {"node_detail": "节点完整信息", "source": "溯源锚定", "confidence": "置信度"},
+      "example": "/concept/SLM-201"
+    },
+    {
+      "method": "GET",
+      "path": "/isomorphic",
+      "params": {"from": "term_id A", "to": "term_id B"},
+      "returns": {"kind": "isomorphic|tentative|distinct", "strength": "0-1", "evidence": "依据"},
+      "example": "/isomorphic?from=SLM-201&to=SLM-211"
+    },
+    {
+      "method": "POST",
+      "path": "/map",
+      "params": {"symbol_layer": "{}", "lattice_node": "{}", "source": "溯源", "civilization": "文明标识"},
+      "returns": {"status": "PENDING|FROZEN", "steady_score": "评分", "gated": "bool"},
+      "note": "新映射写入后过稳态门控(≥80)方可固化"
+    }
+  ],
+  "access_domains": ["跨文明典籍研究", "多语种IP内容生产", "昆仑洞天上古神话解析", "芥子造物小屋世界观语义库"],
+  "integrity": {"verification": "PASSED", "did_anchor": "Ω-Brain 体系确权标识", "tamper_chain": "CHAIN_ENABLED"}
+}
