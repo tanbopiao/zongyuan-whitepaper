@@ -4,9 +4,9 @@
   "doc_ref": "SYM-LATTICE-001",
   "pilot": "第三期试点：开放晶格查询接口 / 领域语义接入",
   "base_path": "/api/semantic-lattice",
-  "did": "Ω-Brain 体系确权标识",
+  "did": "DID-BR-000002",
   "provenance": "Ω₀⊂⊙∞⊂Ω",
-  "auth": {"header": "上报鉴权头", "scheme": "（凭据由部署方注入，不随文档分发）*"},
+  "auth": {"header": "X-Capture-Token", "scheme": "ZR-CAPTURE-2026-OMEGA-*"},
   "steady_gate": {"min_score": 80, "rule": "映射条目达标方可固化，未达标只读隔离"},
   "rate_limit": {"default": "60 req/min", "internal": "600 req/min"},
   "endpoints": [
@@ -40,5 +40,5 @@
     }
   ],
   "access_domains": ["跨文明典籍研究", "多语种IP内容生产", "昆仑洞天上古神话解析", "芥子造物小屋世界观语义库"],
-  "integrity": {"verification": "PASSED", "did_anchor": "Ω-Brain 体系确权标识", "tamper_chain": "CHAIN_ENABLED"}
+  "integrity": {"verification": "PASSED", "did_anchor": "DID-BR-000002", "tamper_chain": "CHAIN_ENABLED"}
 }

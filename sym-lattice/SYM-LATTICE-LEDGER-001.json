@@ -4,7 +4,7 @@
   "version": "V1.0",
   "doc_ref": "SYM-LATTICE-001",
   "pilot": "第一期试点：华夏道统文本 / 汉传佛典梵汉对照",
-  "did": "Ω-Brain 体系确权标识",
+  "did": "DID-BR-000002",
   "provenance": "Ω₀⊂⊙∞⊂Ω",
   "steady_threshold": 80,
   "created": "2026-11-04",
@@ -169,7 +169,7 @@
   },
   "integrity": {
     "verification": "PASSED",
-    "did_anchor": "Ω-Brain 体系确权标识",
+    "did_anchor": "DID-BR-000002",
     "tamper_chain": "CHAIN_ENABLED"
   }
 }

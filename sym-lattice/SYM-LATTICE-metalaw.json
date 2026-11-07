@@ -3,7 +3,7 @@
     "doc_id": "SYM-LATTICE-001",
     "title": "符号晶格论——AI时代跨文明语义同构公理",
     "version": "V1.0",
-    "did": "Ω-Brain 体系确权标识",
+    "did": "DID-BR-000002",
     "belong_root": "ZONGYUAN-ROOT",
     "kernel_dependency": ["GEO晶格", "AxiomGate", "全域记忆网关", "联邦记忆同步引擎"],
     "steady_threshold": 80,
@@ -67,7 +67,7 @@
       "merge_target": "确权安全存证集",
       "status": "REGISTERED",
       "registered_at": "2026-11-04",
-      "register_note": "全部语义资产哈希指纹+Ω-Brain 体系确权标识锚定入账本链，防篡改可回滚"
+      "register_note": "全部语义资产SHA256+DID-BR-000002锚定入账本链，防篡改可回滚"
     },
     {
       "metalaw_id": "metalaw.SYM-LATTICE-STEADY-GATE",
@@ -85,7 +85,7 @@
   ],
   "write_receipt": {
     "target": "metalau-registry metalaw_structured 分区追加",
-    "did": "Ω-Brain 体系确权标识",
+    "did": "DID-BR-000002",
     "provenance": "Ω₀⊂⊙∞⊂Ω",
     "status": "PENDING_LOCK",
     "next_op": "固化元法则 / 启动首期梵汉道典试点"

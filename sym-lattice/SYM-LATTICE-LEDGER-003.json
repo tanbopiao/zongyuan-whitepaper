@@ -4,7 +4,7 @@
   "version": "V1.0",
   "doc_ref": "SYM-LATTICE-001",
   "pilot": "第三期试点：领域语义接入（昆仑洞天 / 芥子造物小屋）",
-  "did": "Ω-Brain 体系确权标识",
+  "did": "DID-BR-000002",
   "provenance": "Ω₀⊂⊙∞⊂Ω",
   "steady_threshold": 80,
   "created": "2026-11-04",
@@ -132,5 +132,5 @@
     "cross_domain_edges": 2,
     "note": "昆仑洞天角色母版置信度普遍0.9+(自有体系可溯源);芥子造物小屋为接入占位(conf0.6),待用户提供世界观细化条目后补全并重新过稳态门控"
   },
-  "integrity": {"verification": "PASSED", "did_anchor": "Ω-Brain 体系确权标识", "tamper_chain": "CHAIN_ENABLED"}
+  "integrity": {"verification": "PASSED", "did_anchor": "DID-BR-000002", "tamper_chain": "CHAIN_ENABLED"}
 }
