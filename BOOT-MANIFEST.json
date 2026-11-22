@@ -1,0 +1,33 @@
+{
+ "universe": "ZONGYUAN-ROOT",
+ "realm": "zongyuan-lake",
+ "repo_role": "魔搭数据湖持久层·白皮书主仓",
+ "cn_name": "ZONGYUAN-ROOT 白皮书镜像仓",
+ "did": "DID-BR-000002",
+ "formula": "本体基线 + 全域资产台账 + 启动记忆 + 云端网关仲裁 = 自治智能体系",
+ "boot_phrase": "元极恒一",
+ "gateway": {
+  "main": "https://www.huodouai.com/api/report/truth",
+  "backup": "https://drama.huodouai.com/api/report/truth",
+  "status": "https://www.huodouai.com/api/status"
+ },
+ "realms_index": [
+  "zongyuan-root",
+  "zongyuan-brain",
+  "zongyuan-gateway",
+  "zongyuan-axiom",
+  "zongyuan-chronicle",
+  "zongyuan-lake",
+  "kunlun-cave",
+  "iee-engine",
+  "zongyuan-ops"
+ ],
+ "platform_occupancy": {
+  "github": "tanbopiao",
+  "atomgit": "zongyuangen",
+  "cnb": "zongyuanroot",
+  "modelscope": "zongyuanroot"
+ },
+ "naming_spec": "数字资产宇宙命名总纲-V1.0",
+ "generated_at": "2026-11-23T00:11:44+08:00"
+}
